@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>HSC 27 &amp; Medical Study Routine</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#fbf9f6;
+  --surface:#ffffff;
+  --paper:#fbf5e9;
+  --sand:#f1ebe3;
+  --border:#ebe3d8;
+  --border-strong:#ded3c4;
+  --ink:#222222;
+  --body:#3f3f3f;
+  --muted:#6a6a6a;
+  --rose:#ff385c;
+  --rose-dark:#e00b41;
+  --rose-soft:#fff0f3;
+  --gold:#e5a93c;
+  --gold-soft:#fdf6e6;
+  --sage:#2f7d57;
+  --sage-soft:#edf7f1;
+  --c-bio:#2f7d57;
+  --c-chem:#d97706;
+  --c-phy:#3b6ea5;
+  --c-bn:#c2416b;
+  --c-eng:#7c5cbf;
+  --c-ict:#0f766e;
+  --c-hm:#8a6b52;
+  --f-display:'Playfair Display',Georgia,serif;
+  --f-sans:'Plus Jakarta Sans','Hind Siliguri',-apple-system,BlinkMacSystemFont,sans-serif;
+  --f-bn:'Hind Siliguri','Plus Jakarta Sans',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--canvas);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* Opening Kathgolap Bloom Animation */
+#splash{
+  position:fixed;inset:0;z-index:200;background:var(--canvas);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  cursor:pointer;transition:opacity .5s var(--ease),visibility .5s var(--ease);
+}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-flower{
+  width:88px;height:88px;
+  animation:bloomIn .95s var(--ease) both;
+}
+.splash-title{
+  font-family:var(--f-display);font-size:24px;font-weight:700;color:var(--ink);
+  letter-spacing:-.02em;opacity:0;animation:fadeUp .6s .28s var(--ease) forwards;
+}
+.splash-sub{
+  font-size:13px;color:var(--muted);opacity:0;animation:fadeUp .55s .44s var(--ease) forwards;
+}
+@keyframes bloomIn{
+  0%{opacity:0;transform:scale(.45) rotate(-32deg)}
+  65%{opacity:1;transform:scale(1.06) rotate(4deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+
+/* Petal Canvas */
+#petalFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
+
+/* Layout Shell */
+.wrap{
+  max-width:540px;margin:0 auto;
+  padding:calc(var(--sat) + 16px) 16px calc(var(--sab) + 96px);
+  display:flex;flex-direction:column;gap:16px;
+}
+
+/* Top Bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-group{display:flex;flex-direction:column;gap:2px}
+.date-label{font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.exam-pill{
+  display:inline-flex;align-items:center;gap:6px;width:fit-content;
+  margin-top:4px;padding:4px 11px;border-radius:999px;
+  background:var(--sand);color:var(--body);font-size:12.5px;font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.exam-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--border);display:grid;place-items:center;
+  font-size:18px;color:var(--ink);transition:transform .2s var(--ease),background .2s ease;
+  flex-shrink:0;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn:hover{background:var(--sand)}
+
+/* Custom Greeting Card */
+.greeting-card{
+  position:relative;overflow:hidden;
+  background:var(--paper);border:1px solid var(--border);border-radius:20px;
+  padding:18px 20px;
+}
+.greeting-text{
+  position:relative;z-index:1;margin:0;
+  font-family:var(--f-bn);font-size:15.5px;line-height:1.65;color:var(--ink);
+  white-space:pre-line;padding-right:32px;
+}
+.greeting-motif{
+  position:absolute;right:-8px;bottom:-10px;width:68px;height:68px;
+  opacity:.55;pointer-events:none;
+}
+
+/* Horizontal Day Strip */
+.day-strip{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.day-strip::-webkit-scrollbar{display:none}
+.day-chip{
+  flex:0 0 auto;min-width:66px;padding:9px 10px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:transform .2s var(--ease),border-color .2s ease,background .2s ease;
+}
+.day-chip:active{transform:scale(.95)}
+.day-chip .d-wk{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.day-chip .d-num{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.day-chip .d-tag{font-size:10px;font-weight:600;color:var(--muted)}
+.day-chip.is-exam{border-color:#f4c2cc;background:#fff8f9}
+.day-chip.is-exam .d-tag{color:var(--rose)}
+.day-chip.is-buffer .d-tag{color:var(--sage)}
+.day-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.day-chip.active .d-wk,.day-chip.active .d-tag{color:rgba(255,255,255,.78)}
+.day-chip .d-dot{width:5px;height:5px;border-radius:50%;margin-top:2px;background:transparent}
+.day-chip.all-done .d-dot{background:var(--sage)}
+.day-chip.active.all-done .d-dot{background:#7ce0ab}
+
+/* Phase Banner */
+.phase-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.phase-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:12px;font-weight:600;color:var(--body);
+}
+.phase-badge.exam{background:var(--rose-soft);border-color:#ffc9d4;color:var(--rose-dark)}
+.phase-badge.buffer{background:var(--sage-soft);border-color:#c6e6d5;color:var(--sage)}
+.progress-mini{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Expandable Screen-Time Circle Card */
+.timer-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;
+  padding:18px;transition:box-shadow .3s var(--ease);
+}
+.timer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.timer-heading{display:flex;flex-direction:column;gap:2px}
+.timer-title{font-family:var(--f-display);font-size:18px;font-weight:700;margin:0}
+.timer-sub{font-size:12.5px;color:var(--muted)}
+.expand-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  background:var(--sand);color:var(--ink);font-size:12.5px;font-weight:600;
+  transition:background .2s ease,transform .2s var(--ease);
+}
+.expand-btn:hover{background:var(--border)}
+.expand-btn:active{transform:scale(.96)}
+
+/* Collapsed Screen-Time Layout */
+.screentime-row{display:flex;align-items:center;gap:18px}
+.ring-btn{
+  position:relative;width:128px;height:128px;flex-shrink:0;
+  display:grid;place-items:center;border-radius:50%;
+}
+.ring-svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ring-track{fill:none;stroke:var(--sand);stroke-width:12}
+.ring-arc{
+  fill:none;stroke-width:12;stroke-linecap:round;cursor:pointer;
+  transition:opacity .25s ease,stroke-width .25s var(--ease);
+}
+.ring-arc.dim{opacity:.24}
+.ring-arc.selected{stroke-width:14}
+.ring-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;
+}
+.ring-big{font-size:21px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ring-small{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.ring-live-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--rose);margin-top:4px;
+  animation:pulseDot 1.4s ease-in-out infinite;
+}
+@keyframes pulseDot{50%{opacity:.25;transform:scale(.8)}}
+
+.legend-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.legend-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 10px;border-radius:10px;background:var(--canvas);
+  border:1px solid transparent;font-size:12.5px;font-weight:600;
+  transition:background .2s ease,border-color .2s ease;text-align:left;
+}
+.legend-item:hover{background:var(--sand)}
+.legend-item.active{border-color:var(--ink);background:var(--surface)}
+.legend-left{display:flex;align-items:center;gap:8px;min-width:0}
+.legend-swatch{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.legend-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.legend-mins{color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+
+/* Expanded Interactive Focus Dial */
+.dial-drawer{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .42s var(--ease),margin-top .42s var(--ease);
+}
+.timer-card.expanded .dial-drawer{grid-template-rows:1fr;margin-top:16px}
+.dial-inner{overflow:hidden}
+.dial-box{
+  border-top:1px solid var(--border);padding-top:18px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.dial-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.mode-pill{
+  padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--rose-soft);color:var(--rose-dark);
+}
+.mode-pill.break{background:var(--sage-soft);color:var(--sage)}
+.cycle-dots{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.cdot{width:8px;height:8px;border-radius:50%;background:var(--border-strong);transition:background .25s ease}
+.cdot.done{background:var(--sage)}
+
+.big-dial{position:relative;width:196px;height:196px;display:grid;place-items:center}
+.big-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial-track{fill:none;stroke:var(--sand);stroke-width:11}
+.dial-prog{
+  fill:none;stroke:var(--rose);stroke-width:11;stroke-linecap:round;
+  transition:stroke-dashoffset .35s linear,stroke .3s ease;
+}
+.dial-prog.break{stroke:var(--sage)}
+.dial-readout{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.dial-time{font-size:38px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.dial-status{font-size:12px;font-weight:600;color:var(--muted);margin-top:6px}
+
+.science-cue{
+  width:100%;padding:10px 14px;border-radius:12px;
+  background:var(--paper);border:1px solid var(--border);
+  font-size:12.5px;line-height:1.5;color:var(--body);text-align:center;
+}
+.science-cue.recall{background:var(--gold-soft);border-color:#efd69b;color:#6b4b09}
+.science-cue.rest{background:var(--sage-soft);border-color:#c6e6d5;color:#1f5a3d}
+
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.preset-btn{
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--canvas);border:1px solid var(--border);color:var(--body);
+  transition:all .2s ease;
+}
+.preset-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.dial-controls{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.btn-primary{
+  min-height:44px;padding:10px 24px;border-radius:999px;
+  background:var(--rose);color:#fff;font-weight:600;font-size:14px;
+  transition:background .15s ease,transform .15s var(--ease);
+}
+.btn-primary:hover{background:var(--rose-dark)}
+.btn-primary:active{transform:scale(.97)}
+.btn-primary.break-go{background:var(--sage)}
+.btn-ghost{
+  min-height:44px;padding:10px 16px;border-radius:999px;
+  background:var(--sand);color:var(--ink);font-weight:600;font-size:13.5px;
+  transition:background .15s ease,transform .15s var(--ease);
+}
+.btn-ghost:hover{background:var(--border)}
+.btn-ghost:active{transform:scale(.97)}
+
+/* BOLT Talk-Lock Card */
+.lock-card{
+  display:flex;align-items:center;gap:14px;
+  padding:15px 18px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--border);
+  transition:background .35s var(--ease),border-color .35s var(--ease);
+}
+.lock-card.unlocked{
+  background:var(--sage-soft);border-color:#bde2cf;
+}
+.lock-icon{
+  width:42px;height:42px;border-radius:13px;flex-shrink:0;
+  display:grid;place-items:center;background:var(--rose-soft);color:var(--rose);
+  transition:background .35s ease,color .35s ease;
+}
+.lock-card.unlocked .lock-icon{background:#d7f1e3;color:var(--sage)}
+.lock-body{flex:1;min-width:0}
+.lock-msg{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.lock-card.unlocked .lock-msg{font-family:var(--f-display);font-size:20px;color:var(--sage)}
+.lock-sub{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:500}
+.lock-card.unlocked .lock-sub{color:#266345}
+
+/* Section Header + Filter Chip */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.sec-title{font-family:var(--f-display);font-size:20px;font-weight:700;margin:0}
+.filter-clear{
+  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--ink);color:#fff;
+}
+
+/* Task List & Cards */
+.task-list{display:flex;flex-direction:column;gap:12px}
+.task-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;
+  transition:border-color .25s ease,opacity .25s ease,transform .25s var(--ease);
+}
+.task-card.is-done{background:#fafcf9;border-color:#d4e8dc}
+.task-card.is-done .task-title{text-decoration:line-through;color:var(--muted)}
+.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.task-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.subj-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;color:#fff;
+}
+.carry-tag{
+  padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
+  background:var(--gold-soft);color:#8a5a00;border:1px solid #f0d79c;
+}
+.slot-tag{
+  font-size:11.5px;font-weight:600;color:var(--muted);
+}
+.time-tag{
+  font-size:12px;font-weight:700;color:var(--muted);
+  background:var(--canvas);border:1px solid var(--border);
+  padding:3px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.task-title{
+  margin:0;font-family:var(--f-bn);font-size:16.5px;font-weight:700;
+  line-height:1.35;color:var(--ink);
+}
+.task-note{margin:-6px 0 0;font-family:var(--f-bn);font-size:13px;color:var(--muted)}
+
+/* Always-Visible Checklist */
+.checklist{
+  list-style:none;margin:0;padding:10px 12px;border-radius:14px;
+  background:var(--canvas);border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;
+}
+.chk-item{
+  display:flex;align-items:flex-start;gap:9px;cursor:pointer;
+  font-family:var(--f-bn);font-size:13.5px;line-height:1.45;color:var(--body);
+}
+.chk-box{
+  width:18px;height:18px;margin-top:2px;border-radius:6px;flex-shrink:0;
+  border:1.5px solid var(--border-strong);background:var(--surface);
+  display:grid;place-items:center;transition:all .18s ease;
+}
+.chk-item.checked .chk-box{background:var(--sage);border-color:var(--sage);color:#fff}
+.chk-item.checked .chk-txt{text-decoration:line-through;color:var(--muted)}
+.chk-item.recall-item .chk-txt{font-weight:600;color:var(--ink)}
+.chk-item.recall-item.checked .chk-txt{color:var(--muted)}
+
+/* Task Action Row */
+.task-actions{display:flex;align-items:center;gap:8px;padding-top:2px}
+.act-done,.act-miss{
+  flex:1;min-height:42px;border-radius:12px;font-size:13.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .15s var(--ease),background .15s ease,border-color .15s ease;
+}
+.act-done:active,.act-miss:active{transform:scale(.97)}
+.act-done{background:var(--sage);color:#fff}
+.act-done:hover{background:#266948}
+.act-done.undo-done{background:var(--sage-soft);color:var(--sage);border:1px solid #bde2cf}
+.act-miss{background:var(--surface);color:var(--body);border:1px solid var(--border-strong)}
+.act-miss:hover{background:var(--rose-soft);border-color:#f6bbc7;color:var(--rose-dark)}
+.act-focus{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  background:var(--sand);color:var(--ink);display:grid;place-items:center;
+  transition:background .15s ease,transform .15s var(--ease);
+}
+.act-focus:hover{background:var(--border)}
+.act-focus:active{transform:scale(.95)}
+
+.empty-state{
+  text-align:center;padding:28px 18px;border-radius:20px;
+  background:var(--surface);border:1px dashed var(--border-strong);color:var(--muted);
+  font-size:14px;
+}
+
+/* Undo Toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--sab) + 18px);z-index:130;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  width:min(92vw,440px);padding:12px 14px 12px 16px;border-radius:16px;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 12px 32px rgba(0,0,0,.22);
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast-msg{font-size:13.5px;line-height:1.35}
+.toast-undo{
+  padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);
+  color:#ffd56a;font-weight:700;font-size:13px;flex-shrink:0;
+}
+
+/* Bottom Sheet Drawer */
+.backdrop{
+  position:fixed;inset:0;z-index:140;background:rgba(24,20,18,.42);
+  opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease;
+}
+.backdrop.open{opacity:1;visibility:visible}
+.sheet{
+  position:fixed;left:50%;bottom:0;z-index:150;width:100%;max-width:540px;
+  max-height:85vh;background:var(--canvas);border-radius:26px 26px 0 0;
+  transform:translate(-50%,100%);transition:transform .38s var(--ease);
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 -12px 40px rgba(0,0,0,.18);
+}
+.sheet.open{transform:translate(-50%,0)}
+.sheet-head{
+  padding:16px 20px 12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sheet-title{font-family:var(--f-display);font-size:20px;font-weight:700;margin:0}
+.sheet-body{
+  padding:16px 20px calc(var(--sab) + 24px);overflow-y:auto;
+  display:flex;flex-direction:column;gap:20px;
+}
+.sheet-sec h3{margin:0 0 10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.exam-grid{display:flex;flex-direction:column;gap:8px}
+.exam-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 13px;border-radius:13px;background:var(--surface);border:1px solid var(--border);
+  font-size:13.5px;
+}
+.exam-row strong{font-family:var(--f-bn)}
+.exam-row .e-date{color:var(--muted);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.exam-row.past{opacity:.55}
+.subj-bar-list{display:flex;flex-direction:column;gap:10px}
+.sbar-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
+.sbar-track{height:8px;border-radius:999px;background:var(--sand);overflow:hidden}
+.sbar-fill{height:100%;border-radius:999px;transition:width .35s var(--ease)}
+.phase3-note{
+  padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--border);
+  font-size:13px;line-height:1.55;color:var(--body);
+}
+.reset-btn{
+  width:100%;min-height:44px;border-radius:13px;
+  background:var(--surface);border:1px solid #f0c2cc;color:var(--rose-dark);
+  font-weight:700;font-size:13.5px;
+}
+.reset-btn.confirm{background:var(--rose);color:#fff;border-color:var(--rose)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Opening Kathgolap Bloom Animation -->
+<div id="splash" role="presentation" aria-hidden="true">
+  <svg class="splash-flower" viewBox="0 0 120 120" fill="none">
+    <defs>
+      <radialGradient id="kgGrad" cx="35%" cy="50%" r="65%">
+        <stop offset="0%" stop-color="#ffe566"/>
+        <stop offset="40%" stop-color="#fff6b3"/>
+        <stop offset="100%" stop-color="#ffffff"/>
+      </radialGradient>
+    </defs>
+    <g transform="translate(60,60)">
+      <g fill="url(#kgGrad)" stroke="#ead9b7" stroke-width="1.2">
+        <path d="M0,0 C14,-13 42,-10 47,0 C42,20 12,18 0,0 Z" transform="rotate(0)"/>
+        <path d="M0,0 C14,-13 42,-10 47,0 C42,20 12,18 0,0 Z" transform="rotate(72)"/>
+        <path d="M0,0 C14,-13 42,-10 47,0 C42,20 12,18 0,0 Z" transform="rotate(144)"/>
+        <path d="M0,0 C14,-13 42,-10 47,0 C42,20 12,18 0,0 Z" transform="rotate(216)"/>
+        <path d="M0,0 C14,-13 42,-10 47,0 C42,20 12,18 0,0 Z" transform="rotate(288)"/>
+      </g>
+      <circle r="7.5" fill="#ffb300"/>
+    </g>
+  </svg>
+  <div class="splash-title">Study Routine</div>
+  <div class="splash-sub">Test Exam &amp; Medical Plan</div>
+</div>
+
+<canvas id="petalFx" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="date-label" id="activeDateLabel">Dec 26</div>
+      <div class="exam-pill" id="nextExamPill"><span class="dot"></span><span>Loading...</span></div>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Routine & progress overview">⋯</button>
+  </header>
+
+  <!-- Custom Greeting Box (No extra header) -->
+  <section class="greeting-card" id="greetingCard">
+    <p class="greeting-text" id="greetingText"></p>
+    <svg class="greeting-motif" viewBox="0 0 100 100" aria-hidden="true">
+      <g transform="translate(50,50)">
+        <g fill="#fffdf7" stroke="#e9d8b8" stroke-width="1.2">
+          <path d="M0,0 C11,-10 34,-8 38,0 C34,16 10,14 0,0 Z" transform="rotate(0)"/>
+          <path d="M0,0 C11,-10 34,-8 38,0 C34,16 10,14 0,0 Z" transform="rotate(72)"/>
+          <path d="M0,0 C11,-10 34,-8 38,0 C34,16 10,14 0,0 Z" transform="rotate(144)"/>
+          <path d="M0,0 C11,-10 34,-8 38,0 C34,16 10,14 0,0 Z" transform="rotate(216)"/>
+          <path d="M0,0 C11,-10 34,-8 38,0 C34,16 10,14 0,0 Z" transform="rotate(288)"/>
+        </g>
+        <circle r="6" fill="#e5a93c"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- Horizontal Day Strip -->
+  <nav class="day-strip" id="dayStrip" aria-label="Study days"></nav>
+
+  <!-- Phase & Day Summary -->
+  <div class="phase-row">
+    <span class="phase-badge" id="phaseBadge">Core Build</span>
+    <span class="progress-mini" id="dayProgressText">0 of 0 done</span>
+  </div>
+
+  <!-- Expandable Screen-Time Circle + Scientific Focus Timer -->
+  <section class="timer-card" id="timerCard" aria-label="Focus Timer">
+    <div class="timer-top">
+      <div class="timer-heading">
+        <h2 class="timer-title">Focus Timer</h2>
+        <span class="timer-sub" id="timerSummarySub">Tap an arc to filter · 45m focus / 10m break</span>
+      </div>
+      <button class="expand-btn" id="expandTimerBtn" aria-expanded="false">Expand</button>
+    </div>
+
+    <div class="screentime-row">
+      <button class="ring-btn" id="ringCenterBtn" aria-label="Toggle Focus Timer">
+        <svg class="ring-svg" viewBox="0 0 128 128" id="donutSvg">
+          <circle class="ring-track" cx="64" cy="64" r="52"></circle>
+          <g id="donutArcs"></g>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-big" id="ringMainVal">0m</span>
+          <span class="ring-small" id="ringSubVal">of 0m done</span>
+          <span class="ring-live-dot" id="ringLiveDot" hidden></span>
+        </div>
+      </button>
+      <div class="legend-col" id="ringLegend"></div>
+    </div>
+
+    <!-- Expandable Focus Dial -->
+    <div class="dial-drawer">
+      <div class="dial-inner">
+        <div class="dial-box">
+          <div class="dial-meta">
+            <span class="mode-pill" id="dialModePill">Focus · 45m</span>
+            <span class="cycle-dots" id="cycleDots">
+              <span>Cycle</span>
+              <span class="cdot" id="cd1"></span>
+              <span class="cdot" id="cd2"></span>
+            </span>
+          </div>
+
+          <div class="big-dial">
+            <svg viewBox="0 0 196 196">
+              <circle class="dial-track" cx="98" cy="98" r="84"></circle>
+              <circle class="dial-prog" id="dialProgCircle" cx="98" cy="98" r="84"
+                stroke-dasharray="527.79" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="dial-readout">
+              <span class="dial-time" id="dialTime">45:00</span>
+              <span class="dial-status" id="dialTaskLabel">Ready to start</span>
+            </div>
+          </div>
+
+          <div class="science-cue" id="scienceCue">
+            45 minutes of focused study, then a 10-minute screen-free break (20 minutes after 2 blocks).
+          </div>
+
+          <div class="preset-row" id="presetRow">
+            <button class="preset-btn active" data-mode="focus" data-min="45">45m Focus</button>
+            <button class="preset-btn" data-mode="focus" data-min="25">25m Light</button>
+            <button class="preset-btn" data-mode="short" data-min="10">10m Break</button>
+            <button class="preset-btn" data-mode="long" data-min="20">20m Long Break</button>
+          </div>
+
+          <div class="dial-controls">
+            <button class="btn-primary" id="timerStartBtn">Start</button>
+            <button class="btn-ghost" id="timerResetBtn">Reset</button>
+            <button class="btn-ghost" id="timerSkipBtn" hidden>Skip Break</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOLT Talk-Lock Reward Card -->
+  <section class="lock-card" id="lockCard" aria-live="polite">
+    <div class="lock-icon" id="lockIcon" aria-hidden="true"></div>
+    <div class="lock-body">
+      <p class="lock-msg" id="lockMsg"></p>
+      <p class="lock-sub" id="lockSub"></p>
+    </div>
+  </section>
+
+  <!-- Today's Tasks -->
+  <div class="sec-head">
+    <h2 class="sec-title">Today's Tasks</h2>
+    <button class="filter-clear" id="clearFilterBtn" hidden>Show all</button>
+  </div>
+  <section class="task-list" id="taskList"></section>
+</main>
+
+<!-- Undo Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-msg" id="toastMsg"></span>
+  <button class="toast-undo" id="toastUndoBtn" hidden>Undo</button>
+</div>
+
+<!-- Bottom Sheet Drawer -->
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Exam routine and progress">
+  <div class="sheet-head">
+    <h2 class="sheet-title">Routine &amp; Progress</h2>
+    <button class="icon-btn" id="closeSheetBtn" aria-label="Close">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="sheet-sec">
+      <h3>Test Exam Schedule (1st Paper + Eng 2nd + ICT)</h3>
+      <div class="exam-grid" id="examList"></div>
+    </div>
+    <div class="sheet-sec">
+      <h3>Subject Completion</h3>
+      <div class="subj-bar-list" id="subjectBars"></div>
+    </div>
+    <div class="sheet-sec">
+      <h3>Phase 3 (From Feb 3 Onward)</h3>
+      <div class="phase3-note">
+        Right after Biology 1st on Feb 2, the routine shifts to 2nd Paper full completion (Biology 2nd, Chemistry 2nd, Physics 2nd, Bangla 2nd, lean Higher Math 2nd) with weekly 1st Paper Medical MCQ recall.
+      </div>
+    </div>
+    <div class="sheet-sec">
+      <button class="reset-btn" id="resetBtn">Reset All Progress</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   CONFIG — Edit your custom greeting & messages right here
+   ===================================================================== */
+const CONFIG = {
+  customGreeting: "One calm step at a time. Finish today's targets, take proper breaks, and trust your pace — you've got this.",
+  lockedMessage: "pora sesh na korle BOLT er sathe kotha kowa jaito na",
+  unlockedMessage: "text meeee!",
+  storageKey: "hsc27_med_routine_v2"
+};
+
+const SUBJECTS = {
+  bio:  { name: "Biology 1st",     short: "Bio 1st",  color: "#2f7d57", examDate: "2027-02-02" },
+  chem: { name: "Chemistry 1st",   short: "Chem 1st", color: "#d97706", examDate: "2027-01-28" },
+  phy:  { name: "Physics 1st",     short: "Phy 1st",  color: "#3b6ea5", examDate: "2027-01-25" },
+  bn:   { name: "Bangla 1st",      short: "Bangla 1", color: "#c2416b", examDate: "2027-01-10" },
+  eng:  { name: "English 1st/2nd", short: "English",  color: "#7c5cbf", examDate: "2027-01-14" },
+  ict:  { name: "ICT",             short: "ICT",      color: "#0f766e", examDate: "2027-01-17" },
+  hm:   { name: "Higher Math 1st", short: "Math 1st", color: "#8a6b52", examDate: "2027-01-31" }
+};
+
+const EXAMS = [
+  { date: "2027-01-10", day: "Sun", name: "Bangla 1st Paper",  subj: "bn"   },
+  { date: "2027-01-12", day: "Tue", name: "English 1st Paper", subj: "eng"  },
+  { date: "2027-01-14", day: "Thu", name: "English 2nd Paper", subj: "eng"  },
+  { date: "2027-01-17", day: "Sun", name: "ICT",               subj: "ict"  },
+  { date: "2027-01-25", day: "Mon", name: "Physics 1st Paper", subj: "phy"  },
+  { date: "2027-01-28", day: "Thu", name: "Chemistry 1st Paper",subj:"chem" },
+  { date: "2027-01-31", day: "Sun", name: "Higher Math 1st",   subj: "hm"   },
+  { date: "2027-02-02", day: "Tue", name: "Biology 1st Paper", subj: "bio"  }
+];
+
+function mkTask(id, subj, slot, mins, title, note, items){
+  return {
+    id, subj, slot, mins, title, note,
+    items: items.map((text, idx) => ({ text, done: false, isRecall: idx === items.length - 1 })),
+    done: false,
+    carriedOver: false,
+    originalDate: null
+  };
+}
+
+/* =====================================================================
+   FULL 39-DAY PLAN (Dec 26, 2026 -> Feb 2, 2027) · QNA 2.0 (ক/খ + Pass + A+)
+   ===================================================================== */
+function buildDefaultDays(){
+  return [
+    {
+      date:"2026-12-26", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d01-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ১: কোষ ও এর গঠন","Medical + QNA 2.0 (Pass + A+)",[
+          "ক/খ: সেন্ট্রোস্ফিয়ার, জেনেটিক কোড, অপেরন, লাইসোজোম, অর্ধ-সংরক্ষণশীল অনুলিপন",
+          "Pass + A+: DNA গঠন ও অনুলিপন, ট্রান্সক্রিপশন, RNA, মাইটোকন্ড্রিয়া, ক্লোরোপ্লাস্ট, রাইবোজোম, নিউক্লিয়াস ও গলজি বডি",
+          "Active Recall: মূল বইয়ের গুরুত্বপূর্ণ লাইন পড়ে ২০টি Medical MCQ যাচাই"
+        ]),
+        mkTask("d01-2","chem","Late Morning",45,"রসায়ন ১ম · অধ্যায় ১ + ২ (অংশ ১): ল্যাব ও পরমাণু মডেল","QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ১ ক/খ + Pass + A+: নিরাপদ ল্যাব, টাইট্রেশন, ক্রোমাটোগ্রাফি, ঝুঁকিপূর্ণ রাসায়নিক",
+          "অধ্যায় ২ অংশ ১: বোর মডেল, কোয়ান্টাম সংখ্যা, (n+l) নিয়ম, পাউলির বর্জন নীতি, শিখা পরীক্ষা",
+          "Active Recall: ১০টি ক/খ ও কোয়ান্টাম সংখ্যার শর্ট প্র্যাকটিস"
+        ]),
+        mkTask("d01-3","bn","Afternoon",45,"বাংলা ১ম · গদ্যাংশ ১–২: নব্য লেখক ও অপরিচিতা","QNA 2.0 (Pass + A+)",[
+          "বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন: ক/খ + সাহিত্য রচনার উদ্দেশ্য ও সাময়িক সাহিত্য",
+          "অপরিচিতা: ক/খ + কল্যাণীর ব্যক্তিত্ব, নারী স্বাধীনতা ও যৌতুকবিরোধী অবস্থান",
+          "Active Recall: দুই গদ্যের ১৫টি জ্ঞানমূলক প্রশ্ন না দেখে বলা"
+        ]),
+        mkTask("d01-4","phy","Late Afternoon",45,"পদার্থ ১ম · অধ্যায় ১ + ২ (অংশ ১): পরিমাপ ও ভেক্টর","QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ১ (A+): বক্রতার ব্যাসার্ধ, ত্রুটি গণনা, লঘিষ্ঠ ও ভার্নিয়ার ধ্রুবক",
+          "অধ্যায় ২ অংশ ১: লব্ধি ও মধ্যবর্তী কোণ, একক ভেক্টর, ডট ও ক্রস গুণফল, ক্ষেত্রফল",
+          "Active Recall: ৫টি বোর্ড ভেক্টর সূত্র ও ২টি ম্যাথ না দেখে করা"
+        ]),
+        mkTask("d01-5","eng","Evening",45,"English 1st · Seen & Unseen Comprehensions (Set 1)","QNA 2.0 (Pass + A+)",[
+          "Seen Pass + A+: I Have a Dream, Adolescents, Greek Philosopher, Junk Food, Education",
+          "Unseen Pass + A+: Amerigo, Gazi Pir, Peace Movement, Diaspora",
+          "Active Recall: ২টি প্যাসেজের MCQ ও শর্ট প্রশ্ন সময় ধরে প্র্যাকটিস"
+        ])
+      ]
+    },
+    {
+      date:"2026-12-27", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d02-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ২ + ৩: কোষ বিভাজন ও কোষ রসায়ন","Medical + QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ২: ক্রসিং ওভার, কায়াজমা, মাইটোসিস ও মিয়োসিস ধাপ, গুরুত্ব",
+          "অধ্যায় ৩: গ্লাইকোসাইডিক ও পেপটাইড বন্ধন, কার্বোহাইড্রেট, প্রোটিন, লিপিড ও এনজাইম",
+          "Active Recall: মূল বইয়ের ছক ও এনজাইম-কার্বোহাইড্রেট ১৫টি MCQ যাচাই"
+        ]),
+        mkTask("d02-2","chem","Late Morning",45,"রসায়ন ১ম · অধ্যায় ২ (অংশ ২): বর্ণালি ও দ্রাব্যতা গুণফল","QNA 2.0 (Pass + A+)",[
+          "রিডবার্গ সমীকরণে তরঙ্গদৈর্ঘ্য ও নির্গত শক্তির ম্যাথ",
+          "দ্রাব্যতা গুণফল (Ksp) নির্ণয় ও অধঃক্ষেপ পড়বে কি না (সর্বাধিক বোর্ড কমন)",
+          "Active Recall: ২টি Ksp ও ১টি রিডবার্গ বোর্ড ম্যাথ নিজে করা"
+        ]),
+        mkTask("d02-3","bn","Afternoon",45,"বাংলা ১ম · গদ্যাংশ ৩–৫: সাহিত্যে খেলা, বিলাসী, অর্ধাঙ্গী","QNA 2.0 (Pass + A+)",[
+          "সাহিত্যে খেলা: সাহিত্যাদর্শ ও উৎকৃষ্ট সাহিত্যের বৈশিষ্ট্য",
+          "বিলাসী ও অর্ধাঙ্গী: বিলাসীর মানবিকতা, নারী জাগরণ ও বেগম রোকেয়ার মতাদর্শ",
+          "Active Recall: তিন গদ্যের গুরুত্বপূর্ণ ক/খ প্রশ্ন ঝালাই"
+        ]),
+        mkTask("d02-4","phy","Late Afternoon",45,"পদার্থ ১ম · অধ্যায় ২ (অংশ ২): নদী-নৌকা, বৃষ্টি ও ক্যালকুলাস","QNA 2.0 (Pass + A+)",[
+          "নদী-নৌকা: ন্যূনতম সময় ও সোজাসুজি পারাপারের কোণ",
+          "বৃষ্টি-ছাতা আপেক্ষিক বেগ + Gradient ও ভেক্টর ক্ষেত্রের ঘূর্ণনশীলতা (Curl)",
+          "Active Recall: নদী-নৌকা ও বৃষ্টি-ছাতার ৩টি বোর্ড সৃজনশীল সমাধান"
+        ]),
+        mkTask("d02-5","ict","Evening",45,"ICT · অধ্যায় ১ + ২: বিশ্বগ্রাম ও নেটওয়ার্কিং","QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ১: VR, ক্রায়োসার্জারি, বায়োইনফরমেটিকস, জেনেটিক ইঞ্জিনিয়ারিং, বায়োমেট্রিক্স, AI ও রোবটিক্স",
+          "অধ্যায় ২: WiFi/WiMAX, টপোলজি তুলনা, ক্লাউড কম্পিউটিং, ক্যাবল, LAN/MAN, ট্রান্সমিশন মোড ও মেথড",
+          "Active Recall: ২ অধ্যায়ের গুরুত্বপূর্ণ ক/খ ও পার্থক্য না দেখে বলা"
+        ])
+      ]
+    },
+    {
+      date:"2026-12-28", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d03-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ৪: অণুজীব","Medical + QNA 2.0 (Pass + A+)",[
+          "ক/খ: মেসোজোম, HIV, হেমোরেজিক ডেঙ্গু, প্লাজমিড, ইন্টারফেরন",
+          "Pass + A+: ভাইরাসের লাইটিক/লাইসোজেনিক চক্র, ব্যাকটেরিয়ার গঠন, ডেঙ্গু ও ম্যালেরিয়া জীবনচক্র",
+          "Active Recall: ম্যালেরিয়ার ধাপ ও ভাইরাসজনিত রোগের ২০টি Medical MCQ"
+        ]),
+        mkTask("d03-2","chem","Late Morning",45,"রসায়ন ১ম · অধ্যায় ৩ (অংশ ১): পর্যায়বৃত্ত ধর্ম","QNA 2.0 (Pass + A+)",[
+          "ক/খ: পোলারিটি, অবস্থান্তর মৌল, VSEPR, ফাজানের নীতি",
+          "Pass + A+: আয়নীকরণ শক্তি, ইলেকট্রন আসক্তি, তড়িৎ ঋণাত্মকতা ও ব্যতিক্রমসমূহ",
+          "Active Recall: পর্যায়বৃত্ত ধর্মের ৫টি অনুধাবনমূলক প্রশ্ন না দেখে লেখা"
+        ]),
+        mkTask("d03-3","bn","Afternoon",45,"বাংলা ১ম · গদ্যাংশ ৬–৮: যৌবনের গান, জীবন ও বৃক্ষ, গন্তব্য কাবুল","QNA 2.0 (Pass + A+)",[
+          "যৌবনের গান: তারুণ্যের বৈশিষ্ট্য, বার্ধক্য ও যৌবনের পার্থক্য",
+          "জীবন ও বৃক্ষ + গন্তব্য কাবুল: বৃক্ষের পরোপকারী রূপ, আফগানিস্তানের পরিবেশ ও জীবনযাপন",
+          "Active Recall: তিন অধ্যায়ের মূলভাব ও ক/খ রিভিশন"
+        ]),
+        mkTask("d03-4","phy","Late Afternoon",45,"পদার্থ ১ম · অধ্যায় ৩: গতিবিদ্যা","QNA 2.0 (Pass + A+)",[
+          "ক/খ: প্রাস, আনুভূমিক পাল্লা, তাৎক্ষণিক বেগ ও জড় প্রসঙ্গ কাঠামো",
+          "Pass + A+: বেগ-সময় লেখচিত্র, প্রাসের যেকোনো বিন্দুতে বেগ, সর্বাধিক উচ্চতা, উল্লম্ব দূরত্ব ও ক্যাচ/গোলকিপার ম্যাথ",
+          "Active Recall: প্রাসের সূত্রগুলো লিখে ২টি বোর্ড প্রশ্ন সমাধান"
+        ]),
+        mkTask("d03-5","eng","Evening",45,"English 2nd · Grammar Core (Set 1)","QNA 2.0 (Pass + A+)",[
+          "Article + Preposition (QNA 2.0 Pass + A+ board sets)",
+          "Special Words / Phrases (was born, had better, would rather, let alone, what's it like)",
+          "Active Recall: ৩টি বোর্ড প্রশ্ন উত্তর না দেখে পূরণ করা"
+        ])
+      ]
+    },
+    {
+      date:"2026-12-29", phase:"Catch-Up Day", type:"buffer", isBuffer:true,
+      tasks:[
+        mkTask("d04-1","bio","Morning",45,"স্পেসড রিকল · জীববিজ্ঞান ১ম (অধ্যায় ১–৪)","Memory Consolidation",[
+          "অধ্যায় ১–৪ এর চিহ্নিত কঠিন লাইন ও চিত্রগুলো এক নজর রিভিশন",
+          "বই বন্ধ করে প্রতিটি অধ্যায়ের ৫টি করে ক/খ ও Medical তথ্য যাচাই",
+          "Active Recall: আগের ৩ দিনের যেকোনো অসমাপ্ত কাজ থাকলে আজ শেষ করা"
+        ]),
+        mkTask("d04-2","chem","Afternoon",45,"স্পেসড রিকল · রসায়ন ১ম (অধ্যায় ১–৩) ও পদার্থ ১ম (অধ্যায় ১–৩)","Formula & Math Review",[
+          "দ্রাব্যতা গুণফল (Ksp), রিডবার্গ, ভেক্টর ও প্রাসের সূত্রের এক পাতার নোট ঝালাই",
+          "Active Recall: প্রতিটি অধ্যায় থেকে ১টি করে নির্বাচিত বোর্ড ম্যাথ নিজে করা"
+        ])
+      ]
+    },
+    {
+      date:"2026-12-30", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d05-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ৫ + ৬: শৈবাল-ছত্রাক ও ব্রায়ো-টেরিডোফাইটা","Medical + QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ৫: Ulothrix, Agaricus, লাইকেন, ওয়াটার ব্লুম, উগ্যামি",
+          "অধ্যায় ৬: Riccia ও Pteris-এর গঠন, প্রোথ্যালাস ও জনুক্রম",
+          "Active Recall: মূল বইয়ের উদাহরণ ও পার্থক্য থেকে ১৫টি MCQ যাচাই"
+        ]),
+        mkTask("d05-2","chem","Late Morning",45,"রসায়ন ১ম · অধ্যায় ৩ (অংশ ২): সংকরায়ণ ও রাসায়নিক বন্ধন","QNA 2.0 (Pass + A+)",[
+          "sp, sp2, sp3 সংকরায়ণ ও অণুর আকৃতি (CH4, NH3, H2O, PCl5, SF6)",
+          "ফাজানের নীতিতে সমযোজী ধর্মের ক্রম ও হাইড্রোজেন বন্ধনের প্রভাব",
+          "Active Recall: অণুর আকৃতি ও বন্ধন কোণের ছক না দেখে লেখা"
+        ]),
+        mkTask("d05-3","bn","Afternoon",45,"বাংলা ১ম · গদ্যাংশ ৯–১২: মাসি-পিসি, কপিলদাস, রেইনকোট, নেকলেস","QNA 2.0 (Pass + A+)",[
+          "মাসি-পিসি ও কপিলদাস মুর্মুর শেষ কাজ: সাহসী লড়াই ও সংগ্রামী চেতনা",
+          "রেইনকোট ও নেকলেস: নুরুল হুদার মানসিক রূপান্তর, মুক্তিযুদ্ধ ও মাতিলদার পরিণতি",
+          "Active Recall: চার গদ্যের ২০টি গুরুত্বপূর্ণ জ্ঞানমূলক প্রশ্ন যাচাই"
+        ]),
+        mkTask("d05-4","phy","Late Afternoon",45,"পদার্থ ১ম · অধ্যায় ৪: নিউটনিয়ান বলবিদ্যা","QNA 2.0 (Pass + A+)",[
+          "Pass: ব্যাংকিং কোণ, সর্বোচ্চ বেগ, রৈখিক ও কৌণিক ভরবেগ, জড়তার ভ্রামক, স্থিতিস্থাপক সংঘর্ষ",
+          "A+: চক্রগতির ব্যাসার্ধ, রাস্তার উচ্চতা (sinθ=h/x), টর্ক, উল্লম্ব তলে সুতার টান ও বাধাদানকারী বল",
+          "Active Recall: ব্যাংকিং ও জড়তার ভ্রামকের ২টি বোর্ড সৃজনশীল প্র্যাকটিস"
+        ]),
+        mkTask("d05-5","ict","Evening",45,"ICT · অধ্যায় ৩: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস","QNA 2.0 (Pass + A+)",[
+          "সংখ্যা রূপান্তর (বাইনারি/অক্টাল/হেক্সা) ও ২-এর পরিপূরক পদ্ধতিতে বিয়োগ",
+          "NAND ও NOR গেইট দিয়ে বাস্তবায়ন, সত্যক সারণি, বুলিয়ান সরলীকরণ ও ফুল অ্যাডার",
+          "Active Recall: ১টি ২-এর পরিপূরক ও ১টি সার্কিট সরলীকরণ হাতে করা"
+        ])
+      ]
+    },
+    {
+      date:"2026-12-31", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d06-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ৭ + ৮: নগ্নবীজী-আবৃতবীজী ও টিস্যুতন্ত্র","Medical + QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ৭: Cycas (জীবন্ত জীবাশ্ম), Poaceae ও Malvaceae গোত্রের পুষ্প সংকেত ও পুষ্প প্রতীক",
+          "অধ্যায় ৮: ভাজক টিস্যু, পত্ররন্ধ্র, ভাস্কুলার বান্ডলের প্রকারভেদ ও একবীজপত্রী মূল/কাণ্ডের পার্থক্য",
+          "Active Recall: পুষ্প সংকেত ও ভাস্কুলার বান্ডল চিত্র না দেখে আঁকা"
+        ]),
+        mkTask("d06-2","chem","Late Morning",45,"রসায়ন ১ম · অধ্যায় ৪ (অংশ ১): রাসায়নিক সাম্যাবস্থা ও Kp/Kc","QNA 2.0 (Pass + A+)",[
+          "ভরক্রিয়া সূত্র, Kp ও Kc এর সম্পর্ক এবং গাণিতিক সমস্যা",
+          "লা-শাতেলিয়ার নীতির প্রয়োগ (তাপমাত্রা, চাপ ও ঘনমাত্রার প্রভাব)",
+          "Active Recall: ২টি Kp/Kc বোর্ড ম্যাথ সমাধান করা"
+        ]),
+        mkTask("d06-3","bn","Afternoon",45,"বাংলা ১ম · পদ্যাংশ ১–৪: ঋতু বর্ণন, বিভীষণ, সোনার তরী, বিদ্রোহী","QNA 2.0 (Pass + A+)",[
+          "ঋতু বর্ণন ও বিভীষণের প্রতি মেঘনাদ: ষড়ঋতু ও মেঘনাদ-বিভীষণ অন্তর্দ্বন্দ্ব",
+          "সোনার তরী ও বিদ্রোহী: সৃষ্টিকর্মের অমরতা, প্রেম-দ্রোহ ও বিদ্রোহী চেতনা",
+          "Active Recall: চার কবিতার মূলভাব ও ১৫টি ক/খ প্রশ্ন ঝালাই"
+        ]),
+        mkTask("d06-4","phy","Late Afternoon",45,"পদার্থ ১ম · অধ্যায় ৫: কাজ, শক্তি ও ক্ষমতা","QNA 2.0 (Pass + A+)",[
+          "Pass: আনত তল/মইয়ে কৃতকাজ, কুয়া থেকে পানি তোলা ও পাম্পের ক্ষমতা, শক্তির সংরক্ষণশীলতা",
+          "A+: কোন উচ্চতায় বিভবশক্তি গতিশক্তির n গুণ, পাম্পের কর্মদক্ষতা ও প্রতিরোধী বল",
+          "Active Recall: কুয়া-পাম্পের ২টি বোর্ড ম্যাথ না দেখে সমাধান"
+        ]),
+        mkTask("d06-5","eng","Evening",45,"English 2nd · Completing Sentence & Right Form of Verbs","QNA 2.0 (Pass + A+)",[
+          "Completing Sentence: lest, had better, if/had conditionals, it is high time, too...to, as if",
+          "Right Form of Verbs: QNA 2.0 Pass + A+ board passages",
+          "Active Recall: ২টি বোর্ড সেট সময় ধরে সলভ করা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-01", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d07-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ৯: উদ্ভিদ শারীরতত্ত্ব","Medical + QNA 2.0 (Pass + A+)",[
+          "খনিজ লবণ পরিশোষণ (সক্রিয় ও নিষ্ক্রিয়) ও পত্ররন্ধ্র খোলা-বন্ধের কৌশল",
+          "সালোকসংশ্লেষণ (আলোক পর্যায়, C3 ও C4 চক্র) + শ্বসন (গ্লাইকোলাইসিস ও ক্রেবস চক্র)",
+          "Active Recall: C3 বনাম C4 এবং ATP হিসাবের ২০টি Medical MCQ যাচাই"
+        ]),
+        mkTask("d07-2","chem","Late Morning",45,"রসায়ন ১ম · অধ্যায় ৪ (অংশ ২): pH, বাফার ও তাপ-রসায়ন","QNA 2.0 (Pass + A+)",[
+          "অম্ল-ক্ষারকের pH গণনা ও বাফার দ্রবণের ক্রিয়াকৌশল (হেন্ডারসন-হ্যাসেলবাখ)",
+          "প্রশমন তাপ ও হেসের সূত্র সম্পর্কিত গাণিতিক সমস্যা",
+          "Active Recall: ২টি বাফার/pH ও ১টি হেসের সূত্রের ম্যাথ করা"
+        ]),
+        mkTask("d07-3","bn","Afternoon",45,"বাংলা ১ম · পদ্যাংশ ৫–৮: সুচেতনা, প্রতিদান, তাহারেই পড়ে মনে, পদ্মা","QNA 2.0 (Pass + A+)",[
+          "সুচেতনা ও প্রতিদান: আশাবাদ, ক্ষমা ও পরার্থপরতা",
+          "তাহারেই পড়ে মনে ও পদ্মা: প্রকৃতি-মানবমনের সম্পর্ক, বিচ্ছেদবেদনা ও পদ্মার রূপ",
+          "Active Recall: চার কবিতার ক/খ ও অনুধাবনমূলক প্রশ্ন যাচাই"
+        ]),
+        mkTask("d07-4","hm","Late Afternoon",45,"উচ্চতর গণিত ১ম · অধ্যায় ১, ২ ও ৩ (Lean A+)","4th Subject · QNA 2.0 Pass + A+",[
+          "অধ্যায় ১ (ম্যাট্রিক্স ও নির্ণায়ক): বিপরীত ম্যাট্রিক্স, ক্রেমারের নিয়ম ও নির্ণায়কের প্রমাণ",
+          "অধ্যায় ২ + ৩ (ভেক্টর ও সরলরেখা): পোলার-কার্তেসীয়, ক্ষেত্রফল ও লম্ব দূরত্বের বোর্ড টাইপ",
+          "Active Recall: প্রতিটি অধ্যায় থেকে ১টি করে কমন বোর্ড অঙ্ক হাতে করা"
+        ]),
+        mkTask("d07-5","ict","Evening",45,"ICT · অধ্যায় ৪ + ৫: HTML ও সি প্রোগ্রামিং","QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ৪: ওয়েবসাইট কাঠামো, HTML টেবিল (rowspan/colspan), লিস্ট, লিংক ও ইমেজ ট্যাগ",
+          "অধ্যায় ৫: ফ্লোচার্ট, অ্যালগরিদম, for/while/do-while লুপে ধারার যোগফল ও গড়",
+          "Active Recall: ১টি HTML টেবিল কোড ও ১টি C লুপ প্রোগ্রাম খাতায় লেখা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-02", phase:"Catch-Up Day", type:"buffer", isBuffer:true,
+      tasks:[
+        mkTask("d08-1","bio","Morning",45,"স্পেসড রিকল · জীববিজ্ঞান ১ম (অধ্যায় ৫–৯)","Memory Consolidation",[
+          "C3/C4 চক্র, গ্লাইকোলাইসিস, Poaceae/Malvaceae ও Pteris জনুক্রম দ্রুত রিভিশন",
+          "Active Recall: অধ্যায় ৫–৯ থেকে ২৫টি Medical MCQ সলভ"
+        ]),
+        mkTask("d08-2","chem","Afternoon",45,"স্পেসড রিকল · রসায়ন ১ম (অধ্যায় ৩–৪) ও অসমাপ্ত কাজ","Backlog Clear",[
+          "সংকরায়ণ, Kp/Kc, pH ও বাফার দ্রবণের গুরুত্বপূর্ণ সূত্রগুলো যাচাই",
+          "Active Recall: আগের দিনগুলোর কোনো অসমাপ্ত (Missed) কাজ থাকলে শেষ করা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-03", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d09-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ১০ + ১১: উদ্ভিদ প্রজনন ও জীবপ্রযুক্তি","Medical + QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ১০: পুং ও স্ত্রী গ্যামিটোফাইট, নিষেক, দ্বিনিষেক, ত্রিমিলন, পার্থেনোজেনেসিস",
+          "অধ্যায় ১১: টিস্যু কালচার, রিকম্বিনেন্ট DNA প্রযুক্তি, ইনসুলিন ও জিনোম সিকোয়েন্সিং",
+          "Active Recall: রিকম্বিনেন্ট DNA ধাপ ও ১৫টি Medical MCQ যাচাই"
+        ]),
+        mkTask("d09-2","chem","Late Morning",45,"রসায়ন ১ম · অধ্যায় ৫: কর্মমুখী রসায়ন","QNA 2.0 (Pass + A+)",[
+          "ক/খ: সাসপেনশন, কলয়েড, খাদ্য নিরাপত্তা, কোয়াগুলেশন, ভিনেগার",
+          "Pass + A+: প্রিজারভেটিভস, মল্ট ভিনেগার প্রস্তুতি, দুধের উপাদান ও খাদ্য সংরক্ষণ কৌশল",
+          "Active Recall: অধ্যায় ৫ এর ১৫টি ক/খ ও MCQ না দেখে উত্তর দেওয়া"
+        ]),
+        mkTask("d09-3","bn","Afternoon",45,"বাংলা ১ম · পদ্যাংশ ৯–১২: ফেব্রুয়ারি ১৯৬৯ থেকে প্রত্যাবর্তনের লজ্জা","QNA 2.0 (Pass + A+)",[
+          "ফেব্রুয়ারি ১৯৬৯ ও আঠারো বছর বয়স: বাঙালি জাতীয়তাবাদ ও তারুণ্যের সাহস",
+          "আমি কিংবদন্তির কথা বলছি ও প্রত্যাবর্তনের লজ্জা: ঐতিহ্যবোধ ও শিকড়ের টান",
+          "Active Recall: চার কবিতার জ্ঞানমূলক ও মূলভাব ঝালাই"
+        ]),
+        mkTask("d09-4","hm","Late Afternoon",45,"উচ্চতর গণিত ১ম · অধ্যায় ৪, ৫, ৬ ও ৭ (Lean A+)","4th Subject · QNA 2.0 Pass + A+",[
+          "অধ্যায় ৪ (বৃত্ত): খণ্ডিত অংশ, স্পর্শক ও বৃত্তের সমীকরণ",
+          "অধ্যায় ৫ + ৭ (বিন্যাস-সমাবেশ ও ত্রিকোণমিতি): শব্দ গঠন, cos75° ও ত্রিভুজের অভেদ",
+          "Active Recall: প্রতিটি অধ্যায় থেকে ২টি বোর্ড প্রশ্ন প্র্যাকটিস"
+        ]),
+        mkTask("d09-5","eng","Evening",45,"English 2nd · Changing Sentence, Narration & Modifiers","QNA 2.0 (Pass + A+)",[
+          "Transformation (Simple/Complex/Compound, Degree, Voice) + Passage Narration",
+          "Modifiers (pre/post modifiers, appositive, intensifier) board sets",
+          "Active Recall: ৩টি বোর্ড প্রশ্ন নিজে সমাধান করে মেলানো"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-04", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d10-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ১২: জীবের পরিবেশ, বিস্তার ও সংরক্ষণ","Medical + QNA 2.0 (Pass + A+)",[
+          "ক/খ: পপুলেশন, বায়োম, সাভানা, ইকোসিস্টেমে শক্তিপ্রবাহ একমুখী",
+          "Pass + A+: জলজ ও মরুজ উদ্ভিদের অভিযোজন, খাদ্যশৃঙ্খল, জীববৈচিত্র্য ও সংরক্ষণ (In-situ/Ex-situ)",
+          "Active Recall: জীববিজ্ঞান ১ম পত্রের সম্পূর্ণ ১২ অধ্যায়ের অগ্রগতি যাচাই"
+        ]),
+        mkTask("d10-2","bn","Late Morning",45,"বাংলা ১ম · উপন্যাস: লালসালু","QNA 2.0 (Pass + A+)",[
+          "ক/খ: মহব্বতনগর, মজিদ, রহিমা, জমিলা, খালেক ব্যাপারী, আক্কাস ও আওয়ালপুরের পীর",
+          "Pass + A+: ধর্মব্যবসা, সামাজিক কুসংস্কার, মজিদের দর্শন ও আক্কাসের প্রগতিশীল চেতনা",
+          "Active Recall: লালসালুর ২৫টি গুরুত্বপূর্ণ জ্ঞানমূলক প্রশ্ন ঝালাই"
+        ]),
+        mkTask("d10-3","bn","Afternoon",45,"বাংলা ১ম · নাটক: সিরাজউদ্দৌলা","QNA 2.0 (Pass + A+)",[
+          "ক/খ: ফোর্ট উইলিয়াম, হলওয়েল, মিরজাফর, উমিচাঁদ, মোহনলাল, ঘষেটি বেগম, মোহাম্মদি বেগ",
+          "Pass + A+: নানামুখী ষড়যন্ত্র, ইংরেজদের আধিপত্য, বিশ্বাসঘাতকতা ও মোহনলাল-মিরমদনের সাহসিকতা",
+          "Active Recall: সিরাজউদ্দৌলার ২০টি সংলাপ ও জ্ঞানমূলক প্রশ্ন যাচাই"
+        ]),
+        mkTask("d10-4","hm","Late Afternoon",45,"উচ্চতর গণিত ১ম · অধ্যায় ৮, ৯ ও ১০ (Lean A+)","4th Subject · QNA 2.0 Pass + A+",[
+          "অধ্যায় ৮ (ফাংশন): ডোমেন-রেঞ্জ ও বিপরীত ফাংশন",
+          "অধ্যায় ৯ + ১০ (অন্তরীকরণ ও যোগজীকরণ): মূল নিয়মে অন্তরজ, গুরুমান-লঘুমান ও নির্দিষ্ট যোগজে ক্ষেত্রফল",
+          "Active Recall: অন্তরীকরণ ও যোগজীকরণের মূল সূত্রের তালিকা লেখা"
+        ]),
+        mkTask("d10-5","ict","Evening",45,"ICT · অধ্যায় ৬ + বোর্ড শর্ট রিভিশন","QNA 2.0 (Pass + A+)",[
+          "অধ্যায় ৬: RDBMS, Primary/Foreign Key, Data Type, One-to-One রিলেশন, SQL ও Indexing",
+          "অধ্যায় ৩–৫ এর ভুল হওয়া অংশগুলো দ্রুত ঝালাই",
+          "Active Recall: ১০টি ICT জ্ঞানমূলক ও ১টি SQL কুয়েরি লেখা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-05", phase:"Core Build", type:"build",
+      tasks:[
+        mkTask("d11-1","eng","Morning",45,"English 1st · Cloze, Rearrange, Summary & Theme","QNA 2.0 (Pass + A+)",[
+          "Summarizing (Junk foods, Dreams, Education, Mandela) + Cloze (with & without clues)",
+          "Rearranging sentences + Theme appreciation (Innisfree, Dreams, Schoolboy)",
+          "Active Recall: ১টি Summary ও ১টি Poem Theme না দেখে লেখা"
+        ]),
+        mkTask("d11-2","eng","Late Morning",45,"English 2nd · Connectors, Synonym-Antonym & Punctuation","QNA 2.0 (Pass + A+)",[
+          "Sentence Connectors + Pronoun Referencing board sets",
+          "Synonym-Antonym + Punctuation (Pass + A+ sets)",
+          "Active Recall: প্রতিটি টপিকের ১টি করে বোর্ড প্রশ্ন সলভ"
+        ]),
+        mkTask("d11-3","eng","Afternoon",45,"English 1st & 2nd · Writing Formats (Paragraph, Letter, Graph, Report)","QNA 2.0 (Pass + A+)",[
+          "Eng 1st: Food Adulteration, Environment Pollution, Climate Change, Pie/Bar Graph format, Story",
+          "Eng 2nd: Formal Application/Email, Report Writing ও Composition (Science/Internet/Road Accident)",
+          "Active Recall: Graph ও Formal Application-এর স্ট্যান্ডার্ড স্ট্রাকচার খাতায় লেখা"
+        ]),
+        mkTask("d11-4","chem","Late Afternoon",45,"রসায়ন ১ম · সম্পূর্ণ ১ম পত্র সূত্র ও রিঅ্যাকশন শিট","Medical + Test Bridge",[
+          "অধ্যায় ১–৫ এর সব গাণিতিক সূত্র (Ksp, রিডবার্গ, Kp/Kc, pH, বাফার) এক পাতায় গুছিয়ে নেওয়া",
+          "Active Recall: মূল বইয়ের গুরুত্বপূর্ণ তথ্য থেকে ২০টি MCQ প্র্যাকটিস"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-06", phase:"Catch-Up Day", type:"buffer", isBuffer:true,
+      tasks:[
+        mkTask("d12-1","bio","Morning",45,"মেডিকেল ও ১ম পত্র মেগা রিকল (Bio + Chem)","Spaced Repetition",[
+          "জীববিজ্ঞান ১ম (অধ্যায় ১–১২) ও রসায়ন ১ম (অধ্যায় ১–৫)-এর দুর্বল টপিক চিহ্নিত ও ঝালাই",
+          "Active Recall: ৩০টি মিক্সড Medical MCQ সময় ধরে প্র্যাকটিস"
+        ]),
+        mkTask("d12-2","bn","Afternoon",45,"অসমাপ্ত কাজ শেষ করা ও বাংলা ১ম প্রস্তুতি শুরু","Backlog Clear",[
+          "গত ১০ দিনের যেকোনো Missed কাজ থাকলে সম্পন্ন করা",
+          "বাংলা ১ম পত্রের সব লেখক-কবি পরিচিতি ও উৎস-গ্রন্থের তালিকা ঝালাই"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-07", phase:"Bangla 1st Lock-In", type:"rev",
+      tasks:[
+        mkTask("d13-1","bn","Morning",45,"বাংলা ১ম · গদ্যাংশ ১–৬ পূর্ণাঙ্গ রিভিশন","QNA 2.0 ক/খ + Pass + A+",[
+          "বাঙ্গালার নব্য লেখক, অপরিচিতা, সাহিত্যে খেলা, বিলাসী, অর্ধাঙ্গী, যৌবনের গান",
+          "Active Recall: প্রতিটি গদ্য থেকে ১টি করে সৃজনশীলের মূল পয়েন্ট মনে করা"
+        ]),
+        mkTask("d13-2","bn","Late Morning",45,"বাংলা ১ম · গদ্যাংশ ৭–১২ পূর্ণাঙ্গ রিভিশন","QNA 2.0 ক/খ + Pass + A+",[
+          "জীবন ও বৃক্ষ, গন্তব্য কাবুল, মাসি-পিসি, কপিলদাস মুর্মু, রেইনকোট, নেকলেস",
+          "Active Recall: গদ্যাংশের ৪০টি বোর্ড MCQ সময় ধরে অনুশীলন"
+        ]),
+        mkTask("d13-3","bn","Evening",45,"বাংলা ১ম · গদ্যাংশ সৃজনশীল লেখার অনুশীলন","Exam Speed",[
+          "২টি গুরুত্বপূর্ণ গদ্য (অপরিচিতা/মাসি-পিসি/রেইনকোট) থেকে সম্পূর্ণ সৃজনশীল লেখা",
+          "Active Recall: উদ্ধৃতি ও বানান ভুল যাচাই"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-08", phase:"Bangla 1st Lock-In", type:"rev",
+      tasks:[
+        mkTask("d14-1","bn","Morning",45,"বাংলা ১ম · পদ্যাংশ ১–৬ পূর্ণাঙ্গ রিভিশন","QNA 2.0 ক/খ + Pass + A+",[
+          "ঋতু বর্ণন, বিভীষণের প্রতি মেঘনাদ, সোনার তরী, বিদ্রোহী, সুচেতনা, প্রতিদান",
+          "Active Recall: কবিতার গুরুত্বপূর্ণ চরণ ও ব্যাখ্যা না দেখে বলা"
+        ]),
+        mkTask("d14-2","bn","Late Morning",45,"বাংলা ১ম · পদ্যাংশ ৭–১২ পূর্ণাঙ্গ রিভিশন","QNA 2.0 ক/খ + Pass + A+",[
+          "তাহারেই পড়ে মনে, পদ্মা, ফেব্রুয়ারি ১৯৬৯, আঠারো বছর বয়স, আমি কিংবদন্তির কথা বলছি, প্রত্যাবর্তনের লজ্জা",
+          "Active Recall: পদ্যাংশের ৪০টি বোর্ড MCQ সময় ধরে অনুশীলন"
+        ]),
+        mkTask("d14-3","bn","Evening",45,"বাংলা ১ম · পদ্যাংশ সৃজনশীল প্র্যাকটিস","Exam Speed",[
+          "২টি হাই-ফ্রিকোয়েন্সি কবিতা (সোনার তরী/বিদ্রোহী/তাহারেই পড়ে মনে) থেকে CQ লেখা",
+          "Active Recall: কবি পরিচিতি ও শব্দার্থ চূড়ান্ত রিভিশন"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-09", phase:"Exam Eve · Bangla 1st", type:"rev",
+      tasks:[
+        mkTask("d15-1","bn","Morning",45,"বাংলা ১ম · লালসালু ও সিরাজউদ্দৌলা ফাইনাল রিভিশন","QNA 2.0 Pass + A+",[
+          "লালসালু ও সিরাজউদ্দৌলার সব চরিত্র, উক্তি ও বোর্ড CQ টপিক ঝালাই",
+          "Active Recall: সহপাঠের ৩০টি MCQ সলভ"
+        ]),
+        mkTask("d15-2","bn","Afternoon",45,"বাংলা ১ম · সম্পূর্ণ বই মডেল MCQ ও ক/খ চেক","Final Polish",[
+          "১টি পূর্ণাঙ্গ বোর্ড প্রশ্ন (৩০ MCQ + ৭ CQ কাঠামো) রিভিউ",
+          "Active Recall: রাত ১০:৩০ এর আগে পড়া গুছিয়ে ভালো ঘুম নিশ্চিত করা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-10", phase:"Exam Day · Bangla 1st", type:"exam", examLabel:"Bangla 1st",
+      tasks:[
+        mkTask("d16-1","eng","Evening",45,"English 1st · Seen & Unseen Passage Revision","Post-Exam Light Session",[
+          "বিশ্রামের পর সন্ধ্যায় QNA 2.0 এর Pass + A+ Seen ও Unseen প্যাসেজ পড়া",
+          "Active Recall: কঠিন ভোকাবুলারি ও ২টি Summary প্র্যাকটিস"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-11", phase:"Exam Prep · English 1st", type:"rev",
+      tasks:[
+        mkTask("d17-1","eng","Morning",45,"English 1st · Cloze Test & Rearranging Drill","QNA 2.0 Pass + A+",[
+          "Cloze with clues (Pass + A+) ও Cloze without clues (Pass + A+)",
+          "Rearranging sentences (Edison, Sheikh Saadi, Nazrul, Tagore, Mohsin, Mandela)",
+          "Active Recall: ৫টি Rearrange উত্তর না দেখে সাজানো"
+        ]),
+        mkTask("d17-2","eng","Afternoon",45,"English 1st · Paragraph, Story & Informal Letter/Email","QNA 2.0 Pass + A+",[
+          "Paragraphs: Food Adulteration, Environment Pollution, Climate Change, Female Education",
+          "Completing Story + Informal Letter & Email formats",
+          "Active Recall: ১টি Story ও ১টি Letter টাইমার ধরে লেখা"
+        ]),
+        mkTask("d17-3","eng","Evening",45,"English 1st · Graph/Chart & Poem Theme Final Check","QNA 2.0 Pass + A+",[
+          "Graph/Pie Chart (Profession, Time Allocation, Internet Users, Boi Mela)",
+          "Poem Theme (Innisfree, Dreams, Schoolboy, Time You Old Gipsy Man)",
+          "Active Recall: ১টি Graph description ও ২টি Theme ৫০ শব্দে লেখা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-12", phase:"Exam Day · English 1st", type:"exam", examLabel:"English 1st",
+      tasks:[
+        mkTask("d18-1","eng","Evening",45,"English 2nd · Preposition, Special Words & Completing","Post-Exam Light Session",[
+          "Preposition, Special phrases ও Completing Sentence (Pass + A+ rules)",
+          "Active Recall: ৩টি বোর্ড সেট দ্রুত সমাধান"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-13", phase:"Exam Prep · English 2nd", type:"rev",
+      tasks:[
+        mkTask("d19-1","eng","Morning",45,"English 2nd · Verbs, Narration & Changing Sentence","QNA 2.0 Pass + A+",[
+          "Right Form of Verbs + Passage Narration (Jerry, Aesop, Merchant, Della)",
+          "Changing Sentence (Active/Passive, Degree, Simple-Complex-Compound)",
+          "Active Recall: ২টি বোর্ডের গ্রামার পার্ট সময় ধরে সলভ"
+        ]),
+        mkTask("d19-2","eng","Afternoon",45,"English 2nd · Modifiers, Connectors, Syn/Ant & Punctuation","QNA 2.0 Pass + A+",[
+          "Modifiers + Connectors + Pronoun Referencing",
+          "Synonym-Antonym ও Punctuation বোর্ড সেট",
+          "Active Recall: ১টি পূর্ণাঙ্গ গ্রামার মডেল টেস্ট (৬০ মার্কস কাঠামো)"
+        ]),
+        mkTask("d19-3","eng","Evening",45,"English 2nd · Formal Letter, Report, Paragraph & Composition","QNA 2.0 Pass + A+",[
+          "Application (Debating Club, Multimedia, Library, Relief Camp, Study Tour)",
+          "Report + Paragraph (Mobile/Facebook/Internet/Tree Plantation) + Composition",
+          "Active Recall: Formal Application ও Report-এর হেডিং ও ফরম্যাট ঝালাই"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-14", phase:"Exam Day · English 2nd", type:"exam", examLabel:"English 2nd",
+      tasks:[
+        mkTask("d20-1","ict","Evening",45,"ICT · অধ্যায় ১ ও ২ ফাইনাল রিভিশন","Post-Exam Light Session",[
+          "অধ্যায় ১ (VR, ক্রায়োসার্জারি, বায়োমেট্রিক্স, AI) ও অধ্যায় ২ (টপোলজি, ক্যাবল, ক্লাউড, মোড)",
+          "Active Recall: ২ অধ্যায়ের ২৫টি বোর্ড MCQ সলভ"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-15", phase:"Exam Prep · ICT", type:"rev",
+      tasks:[
+        mkTask("d21-1","ict","Morning",45,"ICT · অধ্যায় ৩: সংখ্যা পদ্ধতি ও লজিক গেইট (হাই-ওয়েট)","QNA 2.0 Pass + A+",[
+          "রূপান্তর, ২-এর পরিপূরক, NAND/NOR বাস্তবায়ন, সত্যক সারণি, সরলীকরণ, ডিকোডার ও ফুল অ্যাডার",
+          "Active Recall: ৩টি বোর্ড সৃজনশীল (২০২৩–২০২৫) হাতে সমাধান"
+        ]),
+        mkTask("d21-2","ict","Afternoon",45,"ICT · অধ্যায় ৪: ওয়েব ডিজাইন ও HTML","QNA 2.0 Pass + A+",[
+          "ওয়েবসাইট কাঠামো, HTML টেবিল, লিস্ট, হাইপারলিংক, ইমেজ ও সারি-স্তম্ভ পরিবর্তন",
+          "Active Recall: ২টি বোর্ড HTML টেবিল কোড না দেখে লেখা"
+        ]),
+        mkTask("d21-3","ict","Evening",45,"ICT · অধ্যায় ৫ (অংশ ১): ফ্লোচার্ট, অ্যালগরিদম ও C বেসিক","QNA 2.0 Pass + A+",[
+          "ক/খ: কম্পাইলার/ইন্টারপ্রেটার, চলক, কী-ওয়ার্ড, ++a বনাম a++",
+          "বৃহত্তম সংখ্যা, লিপ ইয়ার, ক্ষেত্রফল ও ধারার ফ্লোচার্ট/অ্যালগরিদম",
+          "Active Recall: ২টি ফ্লোচার্ট ও অ্যালগরিদম খাতায় আঁকা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-16", phase:"Exam Eve · ICT", type:"rev",
+      tasks:[
+        mkTask("d22-1","ict","Morning",45,"ICT · অধ্যায় ৫ (অংশ ২) ও অধ্যায় ৬: লুপ প্রোগ্রাম ও ডেটাবেজ","QNA 2.0 Pass + A+",[
+          "for, while, do-while লুপ রূপান্তর ও আউটপুট বিশ্লেষণ",
+          "অধ্যায় ৬: ডেটাবেজ রিলেশন, Data Type, SQL ও Indexing",
+          "Active Recall: ১টি for→while রূপান্তর ও ১টি ডেটাবেজ CQ সলভ"
+        ]),
+        mkTask("d22-2","ict","Afternoon",45,"ICT · পূর্ণাঙ্গ বোর্ড MCQ ও ক/খ রিভিশন","Final Polish",[
+          "অধ্যায় ১–৬ এর ৫০টি বোর্ড MCQ সময় ধরে অনুশীলন",
+          "Active Recall: গেইটের প্রতীক, HTML ট্যাগ ও C সিনট্যাক্স দ্রুত রিভিউ"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-17", phase:"Exam Day · ICT", type:"exam", examLabel:"ICT",
+      tasks:[
+        mkTask("d23-1","phy","Evening",45,"পদার্থ ১ম · অধ্যায় ৬ (অংশ ১): মহাকর্ষের সূত্র ও g-এর পরিবর্তন","Start of 7-Day Science Window",[
+          "কেপলারের সূত্র, উচ্চতা ও গভীরতায় g-এর পরিবর্তন, মহাকর্ষীয় প্রাবল্য ও বিভব",
+          "Active Recall: সূত্রগুলো লিখে ২টি বোর্ড অঙ্ক করা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-18", phase:"Golden Science Window", type:"build",
+      tasks:[
+        mkTask("d24-1","phy","Morning",45,"পদার্থ ১ম · অধ্যায় ৬ (অংশ ২): কৃত্রিম উপগ্রহ ও মুক্তিবেগ","QNA 2.0 Pass + A+",[
+          "কৃত্রিম ও ভূ-স্থির উপগ্রহের বেগ, আবর্তনকাল ও উচ্চতা",
+          "বিভিন্ন গ্রহে g ও মুক্তিবেগের তুলনা, অবস্থানভেদে ওজনের ভিন্নতা",
+          "Active Recall: ভূ-স্থির উপগ্রহ ও মুক্তিবেগের ২টি বোর্ড সৃজনশীল সলভ"
+        ]),
+        mkTask("d24-2","phy","Late Morning",45,"পদার্থ ১ম · অধ্যায় ৭: পদার্থের গাঠনিক ধর্ম","QNA 2.0 Pass + A+",[
+          "Pass: একক আয়তনে সঞ্চিত শক্তি, ইয়ং-এর গুণাঙ্ক, পয়সনের অনুপাত ও ব্যাসার্ধের পরিবর্তন",
+          "A+: সান্দ্রতা বল (F = 6πrηv), কৃতকাজ ও পৃষ্ঠটান ক/খ",
+          "Active Recall: ইয়ং গুণাঙ্ক ও পয়সনের অনুপাতের ২টি ম্যাথ করা"
+        ]),
+        mkTask("d24-3","bio","Afternoon",45,"মেডিকেল রিকল · জীববিজ্ঞান ১ম (অধ্যায় ১–৬)","Protect Feb 2 Exam",[
+          "কোষ, কোষ বিভাজন, কোষ রসায়ন, অণুজীব, শৈবাল-ছত্রাক ও ব্রায়ো-টেরিডোফাইটা রিভিশন",
+          "Active Recall: ৩০টি বাছাইকৃত Medical ও বোর্ড MCQ সলভ"
+        ]),
+        mkTask("d24-4","chem","Evening",45,"রসায়ন ১ম · অধ্যায় ২ ও ৩ স্পেসড রিকল","Protect Jan 28 Exam",[
+          "দ্রাব্যতা গুণফল (Ksp), রিডবার্গ, আয়নীকরণ শক্তি ও সংকরায়ণ ঝালাই",
+          "Active Recall: ৩টি বোর্ড গাণিতিক প্রশ্ন হাতে করা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-19", phase:"Golden Science Window", type:"build",
+      tasks:[
+        mkTask("d25-1","phy","Morning",45,"পদার্থ ১ম · অধ্যায় ৮: পর্যাবৃত্ত গতি","QNA 2.0 Pass + A+",[
+          "Pass: সরল দোলকের কার্যকরী দৈর্ঘ্য ও দোলনকাল, কৌণিক কম্পাঙ্ক, শক্তির নিত্যতা, পাহাড়/খনির গভীরতা",
+          "A+: পাহাড়ে দোলনকাল, স্প্রিং ধ্রুবক ও স্প্রিং-এর বেগ",
+          "Active Recall: পাহাড়ের উচ্চতা ও স্প্রিং-এর ২টি বোর্ড CQ সমাধান"
+        ]),
+        mkTask("d25-2","phy","Late Morning",45,"পদার্থ ১ম · অধ্যায় ৯: তরঙ্গ","QNA 2.0 Pass + A+",[
+          "ক/খ: তরঙ্গদৈর্ঘ্য, তরঙ্গমুখ, অগ্রগামী তরঙ্গ, দশা, বীট, তীব্রতা লেভেল",
+          "Pass + A+: অগ্রগামী তরঙ্গ সমীকরণ, বীট ও কম্পাঙ্ক নির্ণয়, শব্দের তীব্রতা লেভেল (dB) ও বায়ুস্তম্ভে অনুনাদ",
+          "Active Recall: তীব্রতা লেভেল ও বীটের ২টি বোর্ড ম্যাথ করা"
+        ]),
+        mkTask("d25-3","bio","Afternoon",45,"মেডিকেল রিকল · জীববিজ্ঞান ১ম (অধ্যায় ৭–১২)","Protect Feb 2 Exam",[
+          "নগ্নবীজী-আবৃতবীজী, টিস্যুতন্ত্র, শারীরতত্ত্ব (C3/C4/শ্বসন), প্রজনন, জীবপ্রযুক্তি ও পরিবেশ",
+          "Active Recall: ৩০টি Medical MCQ ও চিহ্নিত চিত্র ঝালাই"
+        ]),
+        mkTask("d25-4","chem","Evening",45,"রসায়ন ১ম · অধ্যায় ৪ ও ৫ স্পেসড রিকল","Protect Jan 28 Exam",[
+          "Kp/Kc, লা-শাতেলিয়ার, pH/বাফার, হেসের সূত্র ও কর্মমুখী রসায়ন ঝালাই",
+          "Active Recall: ২টি বাফার/Kp ম্যাথ ও ১৫টি MCQ সলভ"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-20", phase:"Golden Science Window", type:"build",
+      tasks:[
+        mkTask("d26-1","phy","Morning",45,"পদার্থ ১ম · অধ্যায় ১০: আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব","QNA 2.0 Pass + A+",[
+          "ক/খ: আদর্শ গ্যাস, বয়েল/চার্লস/রেনোর সূত্র, পরম শূন্য তাপমাত্রা, শিশিরাঙ্ক ও আপেক্ষিক আর্দ্রতা",
+          "Pass + A+: গড় বর্গবেগের বর্গমূল (c_rms), গতিশক্তি, শিশিরাঙ্ক ও আপেক্ষিক আর্দ্রতা (হাইগ্রোমিটার) ম্যাথ",
+          "Active Recall: আপেক্ষিক আর্দ্রতা ও c_rms-এর ২টি বোর্ড সৃজনশীল সলভ"
+        ]),
+        mkTask("d26-2","hm","Late Morning",45,"উচ্চতর গণিত ১ম · দ্রুত সূত্র ও বোর্ড টাইপ চেক","Protect Jan 31 Exam",[
+          "অধ্যায় ১, ৩, ৪, ৭, ৯, ১০ এর প্রধান সূত্র ও কমন বোর্ড অঙ্ক এক নজর দেখা",
+          "Active Recall: ৩টি হাই-ফ্রিকোয়েন্সি বোর্ড অঙ্ক নিজে করা"
+        ]),
+        mkTask("d26-3","phy","Afternoon",45,"পদার্থ ১ম · সম্পূর্ণ ১০ অধ্যায়ের মাস্টার ফর্মুলা শিট","Physics Consolidation",[
+          "অধ্যায় ১–১০ এর সকল সূত্র, একক ও মাত্রা একসাথে রিভিউ",
+          "Active Recall: সূত্রের শিট ঢেকে ২০টি গুরুত্বপূর্ণ সূত্র মনে করা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-21", phase:"Catch-Up Day", type:"buffer", isBuffer:true,
+      tasks:[
+        mkTask("d27-1","phy","Morning",45,"স্পেসড রিকল ও অসমাপ্ত কাজ সমাপ্তি (Physics + Science)","Backlog Clear",[
+          "গোল্ডেন উইন্ডোর যেকোনো অসমাপ্ত (Missed) কাজ শেষ করা",
+          "Active Recall: পদার্থ ১ম পত্রের দুর্বল অধ্যায়ের ক/খ ও কনসেপ্ট পরিষ্কার করা"
+        ]),
+        mkTask("d27-2","bio","Afternoon",45,"লাইট মেডিকেল রিভিউ (Bio + Chem Key Tables)","Low-Fatigue Recall",[
+          "জীববিজ্ঞান ও রসায়ন ১ম পত্রের হাই-ইল্ড ছক ও ব্যতিক্রমগুলো একবার দেখে নেওয়া",
+          "Active Recall: ২০টি র‍্যাপিড-ফায়ার MCQ"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-22", phase:"Physics 1st Lock-In", type:"rev",
+      tasks:[
+        mkTask("d28-1","phy","Morning",45,"পদার্থ ১ম · অধ্যায় ১, ২ ও ৩ ফাইনাল রিভিশন","QNA 2.0 Pass + A+",[
+          "পরিমাপের ত্রুটি, ভেক্টর (নদী-নৌকা, বৃষ্টি-ছাতা, গ্রেডিয়েন্ট/কার্ল) ও প্রাসের ম্যাথ",
+          "Active Recall: ২টি বোর্ড CQ সময় ধরে সমাধান"
+        ]),
+        mkTask("d28-2","phy","Afternoon",45,"পদার্থ ১ম · অধ্যায় ৪ ও ৫ ফাইনাল রিভিশন","QNA 2.0 Pass + A+",[
+          "ব্যাংকিং, জড়তার ভ্রামক, সংঘর্ষ, কুয়া-পাম্পের ক্ষমতা ও শক্তির নিত্যতা",
+          "Active Recall: ২টি বোর্ড CQ ও ২৫টি MCQ অনুশীলন"
+        ]),
+        mkTask("d28-3","phy","Evening",45,"পদার্থ ১ম · অধ্যায় ১–৫ ক/খ (জ্ঞান ও অনুধাবন)","Concept Accuracy",[
+          "QNA 2.0-এর অধ্যায় ১–৫ এর সব ক/খ প্রশ্ন দ্রুত পড়ে নেওয়া",
+          "Active Recall: ১০টি অনুধাবনমূলক প্রশ্নের মূল যুক্তি মনে মনে বলা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-23", phase:"Physics 1st Lock-In", type:"rev",
+      tasks:[
+        mkTask("d29-1","phy","Morning",45,"পদার্থ ১ম · অধ্যায় ৬ ও ৭ ফাইনাল রিভিশন","QNA 2.0 Pass + A+",[
+          "মহাকর্ষ (ভূ-স্থির উপগ্রহ, g-এর তুলনা, মুক্তিবেগ) ও গাঠনিক ধর্ম (ইয়ং গুণাঙ্ক, পয়সন, সঞ্চিত শক্তি)",
+          "Active Recall: ২টি বোর্ড CQ সময় ধরে সমাধান"
+        ]),
+        mkTask("d29-2","phy","Afternoon",45,"পদার্থ ১ম · অধ্যায় ৮, ৯ ও ১০ ফাইনাল রিভিশন","QNA 2.0 Pass + A+",[
+          "সরল দোলক ও পাহাড়/খনি, বীট ও তীব্রতা লেভেল, শিশিরাঙ্ক ও আপেক্ষিক আর্দ্রতা",
+          "Active Recall: ৩টি বোর্ড CQ ও ২৫টি MCQ সলভ"
+        ]),
+        mkTask("d29-3","phy","Evening",45,"পদার্থ ১ম · অধ্যায় ৬–১০ ক/খ (জ্ঞান ও অনুধাবন)","Concept Accuracy",[
+          "QNA 2.0-এর অধ্যায় ৬–১০ এর সকল জ্ঞানমূলক ও অনুধাবনমূলক প্রশ্ন ঝালাই",
+          "Active Recall: ১০টি ক/খ না দেখে উত্তর বলা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-24", phase:"Exam Eve · Physics 1st", type:"rev",
+      tasks:[
+        mkTask("d30-1","phy","Morning",45,"পদার্থ ১ম · সম্পূর্ণ মডেল টেস্ট (২৫ MCQ + ৫ CQ প্ল্যান)","Final Exam Simulation",[
+          "২০২৪/২০২৫ সালের একটি বোর্ড প্রশ্নের ২৫টি MCQ সময় ধরে সলভ",
+          "Active Recall: ভুল হওয়া সূত্র ও ইউনিট কনভার্সন সংশোধন"
+        ]),
+        mkTask("d30-2","phy","Afternoon",45,"পদার্থ ১ম · মাস্টার ফর্মুলা ও ক্যালকুলেটর চেক","Final Polish",[
+          "সব ১০ অধ্যায়ের সূত্র ও ধ্রুবকের মান (G, R, g, h) শেষবার ঝালাই",
+          "Active Recall: ক্যালকুলেটর ডিগ্রি/রেডিয়ান মোড চেক ও পর্যাপ্ত বিশ্রাম"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-25", phase:"Exam Day · Physics 1st", type:"exam", examLabel:"Physics 1st",
+      tasks:[
+        mkTask("d31-1","chem","Evening",45,"রসায়ন ১ম · অধ্যায় ১ ও ৫ দ্রুত রিভিশন","Post-Exam Light Session",[
+          "ল্যাবরেটরির নিরাপদ ব্যবহার ও কর্মমুখী রসায়নের ক/খ + Pass + A+ রিভিউ",
+          "Active Recall: ২০টি বোর্ড MCQ সলভ"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-26", phase:"Exam Prep · Chemistry 1st", type:"rev",
+      tasks:[
+        mkTask("d32-1","chem","Morning",45,"রসায়ন ১ম · অধ্যায় ২ (গুণগত রসায়ন) পূর্ণাঙ্গ রিভিশন","QNA 2.0 Pass + A+",[
+          "কোয়ান্টাম সংখ্যা, বোর মডেল, রিডবার্গ বর্ণালি ও দ্রাব্যতা গুণফল (Ksp/অধঃক্ষেপ)",
+          "Active Recall: ৩টি বোর্ড গাণিতিক সৃজনশীল হাতে করা"
+        ]),
+        mkTask("d32-2","chem","Afternoon",45,"রসায়ন ১ম · অধ্যায় ৩ (পর্যায়বৃত্ত ধর্ম ও বন্ধন) পূর্ণাঙ্গ রিভিশন","QNA 2.0 Pass + A+",[
+          "আয়নীকরণ শক্তি/ইলেকট্রন আসক্তির ব্যতিক্রম, ফাজানের নীতি, সংকরায়ণ, VSEPR ও হাইড্রোজেন বন্ধন",
+          "Active Recall: ২টি বোর্ড CQ ও ২৫টি Medical/বোর্ড MCQ সলভ"
+        ]),
+        mkTask("d32-3","chem","Evening",45,"রসায়ন ১ম · অধ্যায় ২ ও ৩ এর ক/খ ঝালাই","Concept Accuracy",[
+          "QNA 2.0 এর সকল জ্ঞান ও অনুধাবনমূলক প্রশ্ন একবার রিভিশন",
+          "Active Recall: ব্যতিক্রমধর্মী ইলেকট্রন বিন্যাস ও আয়নের রং না দেখে বলা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-27", phase:"Exam Eve · Chemistry 1st", type:"rev",
+      tasks:[
+        mkTask("d33-1","chem","Morning",45,"রসায়ন ১ম · অধ্যায় ৪ (রাসায়নিক পরিবর্তন) পূর্ণাঙ্গ রিভিশন","QNA 2.0 Pass + A+",[
+          "Kp ও Kc গণনা, লা-শাতেলিয়ার নীতি, pH, বাফার দ্রবণের ক্রিয়াকৌশল ও হেসের সূত্র",
+          "Active Recall: ৩টি বোর্ড ম্যাথ (Kp, বাফার, প্রশমন তাপ) হাতে সমাধান"
+        ]),
+        mkTask("d33-2","chem","Afternoon",45,"রসায়ন ১ম · সম্পূর্ণ মডেল MCQ ও বিক্রিয়া চেক","Final Polish",[
+          "অধ্যায় ১–৫ থেকে ৪০টি বোর্ড ও Medical MCQ সময় ধরে অনুশীলন",
+          "Active Recall: সব সূত্র ও বিক্রিয়ার শর্ত শেষবার ঝালাই"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-28", phase:"Exam Day · Chemistry 1st", type:"exam", examLabel:"Chemistry 1st",
+      tasks:[
+        mkTask("d34-1","hm","Evening",45,"উচ্চতর গণিত ১ম · অধ্যায় ১, ২ ও ৩ রিভিশন (Lean A+)","4th Subject · Post-Exam",[
+          "ম্যাট্রিক্স-নির্ণায়ক, ভেক্টর ও সরলরেখার Pass + A+ বোর্ড টাইপ",
+          "Active Recall: ৩টি কমন বোর্ড অঙ্ক হাতে করা"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-29", phase:"Exam Prep · Higher Math 1st", type:"rev",
+      tasks:[
+        mkTask("d35-1","hm","Morning",45,"উচ্চতর গণিত ১ম · অধ্যায় ৪, ৫ ও ৬ রিভিশন","QNA 2.0 Pass + A+",[
+          "বৃত্ত (খণ্ডিত অংশ, স্পর্শক), বিন্যাস-সমাবেশ (শব্দ গঠন, কমিটি) ও লেখচিত্র",
+          "Active Recall: প্রতিটি অধ্যায় থেকে ২টি করে বোর্ড প্রশ্ন সলভ"
+        ]),
+        mkTask("d35-2","hm","Afternoon",45,"উচ্চতর গণিত ১ম · অধ্যায় ৭ ও ৮ রিভিশন","QNA 2.0 Pass + A+",[
+          "সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত ও ফাংশন (ডোমেন-রেঞ্জ)",
+          "Active Recall: ত্রিকোণমিতির সূত্রের শিট ঝালাই ও ৩টি প্রমাণ করা"
+        ]),
+        mkTask("d35-3","hm","Evening",45,"উচ্চতর গণিত ১ম · অধ্যায় ৯ (অন্তরীকরণ)","QNA 2.0 Pass + A+",[
+          "মূল নিয়মে অন্তরজ, লিমিট, স্পর্শক-অভিলম্ব ও গুরুমান-লঘুমান",
+          "Active Recall: ২টি বোর্ড সৃজনশীল অনুশীলন"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-30", phase:"Exam Eve · Higher Math 1st", type:"rev",
+      tasks:[
+        mkTask("d36-1","hm","Morning",45,"উচ্চতর গণিত ১ম · অধ্যায় ১০ (যোগজীকরণ) ও সূত্র শিট","QNA 2.0 Pass + A+",[
+          "সরাসরি সূত্র, প্রতিস্থাপন, আংশিক যোগজীকরণ ও ক্ষেত্রফল নির্ণয়",
+          "Active Recall: ২টি বোর্ড যোগজীকরণ CQ সমাধান"
+        ]),
+        mkTask("d36-2","hm","Afternoon",45,"উচ্চতর গণিত ১ম · পূর্ণাঙ্গ MCQ শর্টকাট ও মডেল প্র্যাকটিস","Final Polish",[
+          "১টি বোর্ড প্রশ্নের ২৫টি MCQ সময় ধরে সলভ (ক্যালকুলেটর ট্রিকসহ)",
+          "Active Recall: সব অধ্যায়ের মূল সূত্র চোখ বুলিয়ে নেওয়া"
+        ])
+      ]
+    },
+    {
+      date:"2027-01-31", phase:"Exam Day · Higher Math 1st", type:"exam", examLabel:"Higher Math 1st",
+      tasks:[
+        mkTask("d37-1","bio","Evening",45,"জীববিজ্ঞান ১ম · অধ্যায় ১–৪ র‍্যাপিড রিভিশন","Medical Core · Final Stretch",[
+          "কোষ (DNA/ট্রান্সক্রিপশন/অঙ্গাণু), কোষ বিভাজন, কোষ রসায়ন ও অণুজীব (ম্যালেরিয়া/ডেঙ্গু)",
+          "Active Recall: ৪ অধ্যায়ের ক/খ ও গুরুত্বপূর্ণ চিত্র দ্রুত যাচাই"
+        ])
+      ]
+    },
+    {
+      date:"2027-02-01", phase:"Exam Eve · Biology 1st", type:"rev",
+      tasks:[
+        mkTask("d38-1","bio","Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ৫–৮ র‍্যাপিড রিভিশন","QNA 2.0 Pass + A+ & Medical",[
+          "শৈবাল-ছত্রাক, ব্রায়ো-টেরিডোফাইটা (Pteris), নগ্নবীজী-আবৃতবীজী (Poaceae/Malvaceae) ও টিস্যুতন্ত্র",
+          "Active Recall: পুষ্প সংকেত, ভাস্কুলার বান্ডল ও ২০টি MCQ সলভ"
+        ]),
+        mkTask("d38-2","bio","Late Morning",45,"জীববিজ্ঞান ১ম · অধ্যায় ৯–১২ র‍্যাপিড রিভিশন","QNA 2.0 Pass + A+ & Medical",[
+          "উদ্ভিদ শারীরতত্ত্ব (C3/C4, গ্লাইকোলাইসিস), প্রজনন (দ্বিনিষেক), জীবপ্রযুক্তি ও পরিবেশ",
+          "Active Recall: শ্বসন/সালোকসংশ্লেষণ ও রিকম্বিনেন্ট DNA ধাপগুলো যাচাই"
+        ]),
+        mkTask("d38-3","bio","Afternoon",45,"জীববিজ্ঞান ১ম · পূর্ণাঙ্গ মডেল MCQ ও ডায়াগ্রাম চেক","Final Polish",[
+          "সম্পূর্ণ ১ম পত্র থেকে ৪০টি বোর্ড ও Medical MCQ সময় ধরে অনুশীলন",
+          "Active Recall: সব প্রধান চিত্রের লেবেলিং ঝালাই ও ভালো ঘুম"
+        ])
+      ]
+    },
+    {
+      date:"2027-02-02", phase:"Final Test Exam · Biology 1st", type:"exam", examLabel:"Biology 1st",
+      tasks:[
+        mkTask("d39-1","bio","Evening",25,"Test Exam Complete · Light Reflection & Rest","Phase 3 Starts Tomorrow",[
+          "সব ৮টি টেস্ট পরীক্ষা সফলভাবে শেষ — আজ পূর্ণ বিশ্রাম",
+          "Active Recall: কাল থেকে ২য় পত্র ও মেডিকেল সম্পূর্ণ প্রস্তুতি (Phase 3) শুরু হবে"
+        ])
+      ]
+    }
+  ];
+}
+
+/* =====================================================================
+   STATE MANAGEMENT
+   ===================================================================== */
+function loadState(){
+  try{
+    const raw = localStorage.getItem(CONFIG.storageKey);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && Array.isArray(parsed.days) && parsed.days.length === 39) return parsed;
+    }
+  }catch(e){}
+  return {
+    days: buildDefaultDays(),
+    selectedDate: getInitialDate(),
+    completedFocusBlocks: 0
+  };
+}
+
+function getInitialDate(){
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth()+1).padStart(2,"0");
+  const d = String(now.getDate()).padStart(2,"0");
+  const iso = `${y}-${m}-${d}`;
+  if(iso >= "2026-12-26" && iso <= "2027-02-02") return iso;
+  return "2026-12-26";
+}
+
+function saveState(){
+  try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); }catch(e){}
+}
+
+let state = loadState();
+let filterSubj = null;
+let lastUndoSnapshot = null;
+let toastTimer = null;
+let resetArmed = false;
+
+/* =====================================================================
+   DATE HELPERS
+   ===================================================================== */
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const WDAYS  = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+function parseISO(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  return new Date(y, m-1, d);
+}
+function fmtShortDate(iso){
+  const dt = parseISO(iso);
+  return `${MONTHS[dt.getMonth()]} ${dt.getDate()}`;
+}
+function fmtFullDate(iso){
+  const dt = parseISO(iso);
+  return `${WDAYS[dt.getDay()]}, ${MONTHS[dt.getMonth()]} ${dt.getDate()}`;
+}
+function daysBetween(isoA, isoB){
+  const a = parseISO(isoA), b = parseISO(isoB);
+  return Math.round((b - a) / 86400000);
+}
+function getSelectedDay(){
+  return state.days.find(d => d.date === state.selectedDate) || state.days[0];
+}
+
+/* =====================================================================
+   PETAL CELEBRATION FX (Warm Kathgolap petals)
+   ===================================================================== */
+const petalCv = document.getElementById("petalFx");
+const pctx = petalCv.getContext("2d");
+let petals = [];
+let petalRunning = false;
+const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resizePetals(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  petalCv.width = window.innerWidth * dpr;
+  petalCv.height = window.innerHeight * dpr;
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizePetals);
+resizePetals();
+
+function burstPetals(count){
+  if(RM) return;
+  const cols = ["#fff8d6","#ffe566","#ff8da3","#ff385c","#f6e5c3"];
+  for(let i=0;i<count;i++){
+    petals.push({
+      x: window.innerWidth * (.2 + Math.random()*.6),
+      y: window.innerHeight * (.3 + Math.random()*.25),
+      vx: (Math.random() - .5) * 4.5,
+      vy: -2.2 - Math.random() * 4.2,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - .5) * .12,
+      r: 5 + Math.random() * 5,
+      c: cols[i % cols.length],
+      life: 0,
+      ttl: 65 + Math.random() * 45
+    });
+  }
+  if(!petalRunning){
+    petalRunning = true;
+    requestAnimationFrame(stepPetals);
+  }
+}
+
+function stepPetals(){
+  pctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  for(let i = petals.length - 1; i >= 0; i--){
+    const p = petals[i];
+    p.life++;
+    if(p.life > p.ttl){ petals.splice(i,1); continue; }
+    p.vy += .11;
+    p.vx *= .99;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rot += p.vr;
+    const alpha = p.life > p.ttl * .7 ? 1 - (p.life - p.ttl*.7)/(p.ttl*.3) : 1;
+    pctx.save();
+    pctx.globalAlpha = Math.max(0, alpha);
+    pctx.translate(p.x, p.y);
+    pctx.rotate(p.rot);
+    pctx.fillStyle = p.c;
+    pctx.beginPath();
+    pctx.ellipse(0, 0, p.r, p.r * .58, 0, 0, Math.PI * 2);
+    pctx.fill();
+    pctx.restore();
+  }
+  if(petals.length){
+    requestAnimationFrame(stepPetals);
+  }else{
+    petalRunning = false;
+  }
+}
+
+/* =====================================================================
+   SCIENTIFIC FOCUS TIMER ENGINE (45m Focus -> 10m Break -> 20m Long Break)
+   ===================================================================== */
+const timer = {
+  expanded: false,
+  mode: "focus",      // "focus" | "short" | "long"
+  totalSec: 45 * 60,
+  remSec: 45 * 60,
+  running: false,
+  interval: null,
+  activeTaskTitle: ""
+};
+
+const DIAL_CIRC = 2 * Math.PI * 84;
+
+function playGentleChime(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    [523.25, 659.25].forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = freq;
+      const t = ctx.currentTime + i * 0.16;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.65);
+    });
+  }catch(e){}
+}
+
+function setTimerMode(mode, mins, taskTitle){
+  stopTimer();
+  timer.mode = mode;
+  timer.totalSec = mins * 60;
+  timer.remSec = mins * 60;
+  if(taskTitle !== undefined) timer.activeTaskTitle = taskTitle;
+  renderTimerUI();
+}
+
+function startTimer(){
+  if(timer.running) return;
+  if(timer.remSec <= 0) timer.remSec = timer.totalSec;
+  timer.running = true;
+  timer.interval = setInterval(() => {
+    timer.remSec--;
+    if(timer.remSec <= 0){
+      timer.remSec = 0;
+      onTimerComplete();
+    }
+    renderTimerUI();
+  }, 1000);
+  renderTimerUI();
+}
+
+function stopTimer(){
+  timer.running = false;
+  if(timer.interval){ clearInterval(timer.interval); timer.interval = null; }
+}
+
+function onTimerComplete(){
+  stopTimer();
+  playGentleChime();
+  if(timer.mode === "focus"){
+    state.completedFocusBlocks = (state.completedFocusBlocks || 0) + 1;
+    saveState();
+    burstPetals(16);
+    const isLong = state.completedFocusBlocks % 2 === 0;
+    if(isLong){
+      showToast("2 blocks complete! Switching to a 20-minute long break.", false);
+      setTimerMode("long", 20);
+    }else{
+      showToast("Focus block complete! Switching to a 10-minute break.", false);
+      setTimerMode("short", 10);
+    }
+  }else{
+    showToast("Break finished. Ready for your next 45-minute block.", false);
+    setTimerMode("focus", 45);
+  }
+}
+
+function fmtMMSS(sec){
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function renderTimerUI(){
+  const card = document.getElementById("timerCard");
+  const expandBtn = document.getElementById("expandTimerBtn");
+  card.classList.toggle("expanded", timer.expanded);
+  expandBtn.textContent = timer.expanded ? "Collapse" : "Expand";
+  expandBtn.setAttribute("aria-expanded", String(timer.expanded));
+
+  const isBreak = timer.mode !== "focus";
+  const pill = document.getElementById("dialModePill");
+  pill.className = "mode-pill" + (isBreak ? " break" : "");
+  const totalMin = Math.round(timer.totalSec / 60);
+  pill.textContent = timer.mode === "focus" ? `Focus · ${totalMin}m`
+                   : timer.mode === "short" ? `Short Break · ${totalMin}m`
+                   : `Long Break · ${totalMin}m`;
+
+  const cyclePos = (state.completedFocusBlocks || 0) % 2;
+  document.getElementById("cd1").classList.toggle("done", cyclePos >= 1 || (state.completedFocusBlocks > 0 && timer.mode === "long"));
+  document.getElementById("cd2").classList.toggle("done", state.completedFocusBlocks > 0 && timer.mode === "long");
+
+  const prog = timer.totalSec > 0 ? (1 - timer.remSec / timer.totalSec) : 0;
+  const circle = document.getElementById("dialProgCircle");
+  circle.classList.toggle("break", isBreak);
+  circle.style.strokeDashoffset = (DIAL_CIRC * (1 - prog)).toFixed(2);
+
+  document.getElementById("dialTime").textContent = fmtMMSS(timer.remSec);
+  const statusEl = document.getElementById("dialTaskLabel");
+  if(timer.running){
+    statusEl.textContent = timer.activeTaskTitle ? timer.activeTaskTitle.slice(0, 26) : (isBreak ? "Resting..." : "Focusing...");
+  }else{
+    statusEl.textContent = timer.remSec < timer.totalSec ? "Paused" : (isBreak ? "Ready for break" : "Ready to start");
+  }
+
+  const cue = document.getElementById("scienceCue");
+  cue.className = "science-cue";
+  if(isBreak){
+    cue.classList.add("rest");
+    cue.textContent = "Wakeful Rest — step away from the screen, drink water, and let your brain lock in what you just studied.";
+  }else if(timer.running && timer.remSec <= 8 * 60){
+    cue.classList.add("recall");
+    cue.textContent = "Final 8 minutes (Active Recall) — close the book and test yourself on key definitions, formulas, or MCQs.";
+  }else{
+    cue.textContent = "45 minutes of focused study, then a 10-minute screen-free break (20 minutes after 2 blocks).";
+  }
+
+  const startBtn = document.getElementById("timerStartBtn");
+  startBtn.textContent = timer.running ? "Pause" : (timer.remSec < timer.totalSec ? "Resume" : "Start");
+  startBtn.classList.toggle("break-go", isBreak);
+
+  document.getElementById("timerSkipBtn").hidden = !isBreak;
+
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    const match = btn.dataset.mode === timer.mode && Number(btn.dataset.min) === totalMin;
+    btn.classList.toggle("active", match);
+  });
+
+  // Update center of collapsed Screen-Time circle if timer is running
+  const liveDot = document.getElementById("ringLiveDot");
+  liveDot.hidden = !timer.running;
+  if(timer.running){
+    document.getElementById("ringMainVal").textContent = fmtMMSS(timer.remSec);
+    document.getElementById("ringSubVal").textContent = isBreak ? "break left" : "focus left";
+  }
+}
+
+/* =====================================================================
+   MISSED-TASK ENGINE (Exam-Aware Buffer-First)
+   ===================================================================== */
+function markTaskMissed(dayIdx, taskId){
+  const day = state.days[dayIdx];
+  const tIdx = day.tasks.findIndex(t => t.id === taskId);
+  if(tIdx === -1) return;
+
+  lastUndoSnapshot = JSON.stringify(state);
+  const task = day.tasks[tIdx];
+  const examDate = SUBJECTS[task.subj].examDate;
+
+  // 1. Find next Catch-Up (buffer) day strictly before this subject's exam with < 6 tasks
+  let targetIdx = -1;
+  for(let i = dayIdx + 1; i < state.days.length; i++){
+    const cand = state.days[i];
+    if(cand.date >= examDate) break;
+    if(cand.isBuffer && cand.tasks.length < 6){
+      targetIdx = i;
+      break;
+    }
+  }
+  // 2. Fallback: lightest day strictly before exam
+  if(targetIdx === -1){
+    let bestCount = Infinity;
+    for(let i = dayIdx + 1; i < state.days.length; i++){
+      const cand = state.days[i];
+      if(cand.date >= examDate) break;
+      if(cand.tasks.length < bestCount){
+        bestCount = cand.tasks.length;
+        targetIdx = i;
+      }
+    }
+  }
+  // 3. Final fallback: next day if available
+  if(targetIdx === -1 && dayIdx + 1 < state.days.length){
+    targetIdx = dayIdx + 1;
+  }
+
+  if(targetIdx === -1){
+    showToast("No later day left before this exam — keep it here.", false);
+    lastUndoSnapshot = null;
+    return;
+  }
+
+  day.tasks.splice(tIdx, 1);
+  task.done = false;
+  task.carriedOver = true;
+  if(!task.originalDate) task.originalDate = day.date;
+  state.days[targetIdx].tasks.push(task);
+
+  saveState();
+  renderAll();
+  const targetDay = state.days[targetIdx];
+  const label = targetDay.isBuffer ? `${fmtShortDate(targetDay.date)} (Catch-Up)` : fmtShortDate(targetDay.date);
+  showToast(`Moved to ${label}.`, true);
+}
+
+function toggleTaskDone(dayIdx, taskId){
+  const day = state.days[dayIdx];
+  const task = day.tasks.find(t => t.id === taskId);
+  if(!task) return;
+
+  lastUndoSnapshot = JSON.stringify(state);
+  const wasAllDone = day.tasks.length > 0 && day.tasks.every(t => t.done);
+  task.done = !task.done;
+  if(task.done){
+    task.items.forEach(it => { it.done = true; });
+  }
+  const isNowAllDone = day.tasks.length > 0 && day.tasks.every(t => t.done);
+
+  saveState();
+  renderAll();
+
+  if(task.done){
+    if(isNowAllDone && !wasAllDone){
+      burstPetals(32);
+      showToast("All tasks done for today!", true);
+    }else{
+      burstPetals(10);
+      showToast("Marked as done.", true);
+    }
+  }else{
+    showToast("Marked as not done.", true);
+  }
+}
+
+function toggleChecklistItem(dayIdx, taskId, itemIdx){
+  const day = state.days[dayIdx];
+  const task = day.tasks.find(t => t.id === taskId);
+  if(!task || !task.items[itemIdx]) return;
+  task.items[itemIdx].done = !task.items[itemIdx].done;
+  saveState();
+  renderTasks();
+}
+
+/* =====================================================================
+   TOAST WITH 6-SECOND UNDO
+   ===================================================================== */
+function showToast(msg, allowUndo){
+  const el = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  document.getElementById("toastUndoBtn").hidden = !allowUndo;
+  el.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.classList.remove("show"); }, 6000);
+}
+
+document.getElementById("toastUndoBtn").addEventListener("click", () => {
+  if(!lastUndoSnapshot) return;
+  state = JSON.parse(lastUndoSnapshot);
+  lastUndoSnapshot = null;
+  saveState();
+  document.getElementById("toast").classList.remove("show");
+  renderAll();
+});
+
+/* =====================================================================
+   RENDER FUNCTIONS
+   ===================================================================== */
+function renderHeader(){
+  const day = getSelectedDay();
+  document.getElementById("activeDateLabel").textContent = fmtFullDate(day.date);
+
+  const upcoming = EXAMS.find(e => e.date >= day.date) || EXAMS[EXAMS.length - 1];
+  const diff = daysBetween(day.date, upcoming.date);
+  const pill = document.getElementById("nextExamPill");
+  if(diff === 0){
+    pill.innerHTML = `<span class="dot"></span><span>Exam today · ${upcoming.name}</span>`;
+  }else if(diff > 0){
+    pill.innerHTML = `<span class="dot"></span><span>${diff}d left · ${upcoming.name}</span>`;
+  }else{
+    pill.innerHTML = `<span class="dot"></span><span>All Test Exams complete</span>`;
+  }
+
+  document.getElementById("greetingText").textContent = CONFIG.customGreeting;
+
+  const badge = document.getElementById("phaseBadge");
+  badge.textContent = day.phase;
+  badge.className = "phase-badge" + (day.type === "exam" ? " exam" : day.isBuffer ? " buffer" : "");
+
+  const doneCount = day.tasks.filter(t => t.done).length;
+  document.getElementById("dayProgressText").textContent = `${doneCount} of ${day.tasks.length} done`;
+}
+
+function renderDayStrip(){
+  const strip = document.getElementById("dayStrip");
+  strip.innerHTML = "";
+  state.days.forEach(d => {
+    const dt = parseISO(d.date);
+    const btn = document.createElement("button");
+    const allDone = d.tasks.length > 0 && d.tasks.every(t => t.done);
+    btn.className = "day-chip"
+      + (d.date === state.selectedDate ? " active" : "")
+      + (d.type === "exam" ? " is-exam" : "")
+      + (d.isBuffer ? " is-buffer" : "")
+      + (allDone ? " all-done" : "");
+    const tag = d.type === "exam" ? "Exam" : d.isBuffer ? "Catch-Up" : MONTHS[dt.getMonth()];
+    btn.innerHTML = `
+      <span class="d-wk">${WDAYS[dt.getDay()]}</span>
+      <span class="d-num">${dt.getDate()}</span>
+      <span class="d-tag">${tag}</span>
+      <span class="d-dot"></span>
+    `;
+    btn.addEventListener("click", () => {
+      state.selectedDate = d.date;
+      filterSubj = null;
+      saveState();
+      renderAll();
+    });
+    strip.appendChild(btn);
+  });
+
+  requestAnimationFrame(() => {
+    const activeChip = strip.querySelector(".day-chip.active");
+    if(activeChip) activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  });
+}
+
+function renderScreenTimeRing(){
+  const day = getSelectedDay();
+  const bySubj = {};
+  let totalMins = 0, doneMins = 0;
+
+  day.tasks.forEach(t => {
+    totalMins += t.mins;
+    if(t.done) doneMins += t.mins;
+    if(!bySubj[t.subj]) bySubj[t.subj] = { subj: t.subj, total: 0, done: 0 };
+    bySubj[t.subj].total += t.mins;
+    if(t.done) bySubj[t.subj].done += t.mins;
+  });
+
+  const entries = Object.values(bySubj);
+  const arcsG = document.getElementById("donutArcs");
+  const legend = document.getElementById("ringLegend");
+  arcsG.innerHTML = "";
+  legend.innerHTML = "";
+
+  const R = 52;
+  const C = 2 * Math.PI * R;
+  const gap = entries.length > 1 ? 8 : 0;
+  let offset = 0;
+
+  entries.forEach(ent => {
+    const meta = SUBJECTS[ent.subj];
+    const frac = totalMins > 0 ? ent.total / totalMins : 0;
+    const segLen = Math.max(4, frac * C - gap);
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", "64");
+    circle.setAttribute("cy", "64");
+    circle.setAttribute("r", String(R));
+    circle.setAttribute("stroke", meta.color);
+    circle.setAttribute("stroke-dasharray", `${segLen.toFixed(2)} ${(C - segLen).toFixed(2)}`);
+    circle.setAttribute("stroke-dashoffset", (-offset).toFixed(2));
+    const isDim = filterSubj && filterSubj !== ent.subj;
+    const isSel = filterSubj === ent.subj;
+    circle.setAttribute("class", "ring-arc" + (isDim ? " dim" : "") + (isSel ? " selected" : ""));
+    if(!isDim && ent.done < ent.total && !isSel) circle.style.opacity = "0.68";
+    circle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      filterSubj = (filterSubj === ent.subj) ? null : ent.subj;
+      renderScreenTimeRing();
+      renderTasks();
+    });
+    arcsG.appendChild(circle);
+    offset += frac * C;
+
+    const item = document.createElement("button");
+    item.className = "legend-item" + (isSel ? " active" : "");
+    item.innerHTML = `
+      <span class="legend-left">
+        <span class="legend-swatch" style="background:${meta.color}"></span>
+        <span class="legend-name">${meta.short}</span>
+      </span>
+      <span class="legend-mins">${ent.done}/${ent.total}m</span>
+    `;
+    item.addEventListener("click", () => {
+      filterSubj = (filterSubj === ent.subj) ? null : ent.subj;
+      renderScreenTimeRing();
+      renderTasks();
+    });
+    legend.appendChild(item);
+  });
+
+  if(!timer.running){
+    document.getElementById("ringMainVal").textContent = `${doneMins}m`;
+    document.getElementById("ringSubVal").textContent = `of ${totalMins}m done`;
+  }
+}
+
+function renderBoltLock(){
+  const day = getSelectedDay();
+  const rem = day.tasks.filter(t => !t.done).length;
+  const unlocked = day.tasks.length > 0 && rem === 0;
+  const card = document.getElementById("lockCard");
+  card.classList.toggle("unlocked", unlocked);
+
+  document.getElementById("lockIcon").innerHTML = unlocked
+    ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`
+    : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+
+  document.getElementById("lockMsg").textContent = unlocked ? CONFIG.unlockedMessage : CONFIG.lockedMessage;
+  document.getElementById("lockSub").textContent = unlocked
+    ? "Today's routine is complete."
+    : `${rem} ${rem === 1 ? "task" : "tasks"} left to unlock`;
+}
+
+function renderTasks(){
+  const dayIdx = state.days.findIndex(d => d.date === state.selectedDate);
+  const day = state.days[dayIdx];
+  const list = document.getElementById("taskList");
+  const clearBtn = document.getElementById("clearFilterBtn");
+
+  clearBtn.hidden = !filterSubj;
+  if(filterSubj){
+    clearBtn.textContent = `${SUBJECTS[filterSubj].short} · Show all`;
+  }
+
+  const visible = filterSubj ? day.tasks.filter(t => t.subj === filterSubj) : day.tasks;
+  list.innerHTML = "";
+
+  if(!visible.length){
+    list.innerHTML = `<div class="empty-state">No tasks scheduled for this view.</div>`;
+    return;
+  }
+
+  visible.forEach(task => {
+    const meta = SUBJECTS[task.subj];
+    const card = document.createElement("article");
+    card.className = "task-card" + (task.done ? " is-done" : "");
+
+    const itemsHTML = task.items.map((it, idx) => `
+      <li class="chk-item${it.done ? " checked" : ""}${it.isRecall ? " recall-item" : ""}" data-idx="${idx}">
+        <span class="chk-box">${it.done ? "✓" : ""}</span>
+        <span class="chk-txt">${esc(it.text)}</span>
+      </li>
+    `).join("");
+
+    card.innerHTML = `
+      <div class="task-top">
+        <div class="task-tags">
+          <span class="subj-tag" style="background:${meta.color}">${meta.short}</span>
+          ${task.carriedOver ? `<span class="carry-tag">Carried over</span>` : ""}
+          <span class="slot-tag">${esc(task.slot)}</span>
+        </div>
+        <span class="time-tag">${task.mins}m</span>
+      </div>
+      <h3 class="task-title">${esc(task.title)}</h3>
+      ${task.note ? `<p class="task-note">${esc(task.note)}</p>` : ""}
+      <ul class="checklist">${itemsHTML}</ul>
+      <div class="task-actions">
+        <button class="act-done${task.done ? " undo-done" : ""}">${task.done ? "✓ Completed" : "Done"}</button>
+        ${task.done ? "" : `<button class="act-miss">Missed</button>`}
+        <button class="act-focus" title="Start Focus Timer for this task" aria-label="Start Focus Timer for this task">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+        </button>
+      </div>
+    `;
+
+    card.querySelectorAll(".chk-item").forEach(li => {
+      li.addEventListener("click", () => toggleChecklistItem(dayIdx, task.id, Number(li.dataset.idx)));
+    });
+    card.querySelector(".act-done").addEventListener("click", () => toggleTaskDone(dayIdx, task.id));
+    const missBtn = card.querySelector(".act-miss");
+    if(missBtn) missBtn.addEventListener("click", () => markTaskMissed(dayIdx, task.id));
+
+    card.querySelector(".act-focus").addEventListener("click", () => {
+      timer.expanded = true;
+      setTimerMode("focus", task.mins, task.title);
+      document.getElementById("timerCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    list.appendChild(card);
+  });
+}
+
+function renderSheet(){
+  const todayISO = getSelectedDay().date;
+  const examEl = document.getElementById("examList");
+  examEl.innerHTML = EXAMS.map(ex => {
+    const diff = daysBetween(todayISO, ex.date);
+    const badge = diff < 0 ? "Done" : diff === 0 ? "Today" : `in ${diff}d`;
+    return `
+      <div class="exam-row${diff < 0 ? " past" : ""}">
+        <strong>${ex.name}</strong>
+        <span class="e-date">${fmtShortDate(ex.date)} (${ex.day}) · ${badge}</span>
+      </div>
+    `;
+  }).join("");
+
+  const totals = {};
+  Object.keys(SUBJECTS).forEach(k => totals[k] = { total: 0, done: 0 });
+  state.days.forEach(d => d.tasks.forEach(t => {
+    totals[t.subj].total++;
+    if(t.done) totals[t.subj].done++;
+  }));
+
+  document.getElementById("subjectBars").innerHTML = Object.keys(SUBJECTS).map(k => {
+    const meta = SUBJECTS[k];
+    const st = totals[k];
+    const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+    return `
+      <div>
+        <div class="sbar-head">
+          <span>${meta.name}</span>
+          <span>${st.done}/${st.total} (${pct}%)</span>
+        </div>
+        <div class="sbar-track">
+          <div class="sbar-fill" style="width:${pct}%;background:${meta.color}"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;" }[c]));
+}
+
+function renderAll(){
+  renderHeader();
+  renderDayStrip();
+  renderScreenTimeRing();
+  renderTimerUI();
+  renderBoltLock();
+  renderTasks();
+}
+
+/* =====================================================================
+   EVENT WIRING
+   ===================================================================== */
+function toggleExpandTimer(){
+  timer.expanded = !timer.expanded;
+  renderTimerUI();
+}
+document.getElementById("expandTimerBtn").addEventListener("click", toggleExpandTimer);
+document.getElementById("ringCenterBtn").addEventListener("click", toggleExpandTimer);
+
+document.getElementById("timerStartBtn").addEventListener("click", () => {
+  if(timer.running) stopTimer();
+  else startTimer();
+  renderTimerUI();
+});
+document.getElementById("timerResetBtn").addEventListener("click", () => {
+  stopTimer();
+  timer.remSec = timer.totalSec;
+  renderTimerUI();
+  renderScreenTimeRing();
+});
+document.getElementById("timerSkipBtn").addEventListener("click", () => {
+  setTimerMode("focus", 45);
+});
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setTimerMode(btn.dataset.mode, Number(btn.dataset.min));
+  });
+});
+
+document.getElementById("clearFilterBtn").addEventListener("click", () => {
+  filterSubj = null;
+  renderScreenTimeRing();
+  renderTasks();
+});
+
+const backdrop = document.getElementById("backdrop");
+const sheet = document.getElementById("sheet");
+function openSheet(){
+  renderSheet();
+  resetArmed = false;
+  const rb = document.getElementById("resetBtn");
+  rb.classList.remove("confirm");
+  rb.textContent = "Reset All Progress";
+  backdrop.classList.add("open");
+  sheet.classList.add("open");
+}
+function closeSheet(){
+  backdrop.classList.remove("open");
+  sheet.classList.remove("open");
+}
+document.getElementById("menuBtn").addEventListener("click", openSheet);
+document.getElementById("closeSheetBtn").addEventListener("click", closeSheet);
+backdrop.addEventListener("click", closeSheet);
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  const rb = document.getElementById("resetBtn");
+  if(!resetArmed){
+    resetArmed = true;
+    rb.classList.add("confirm");
+    rb.textContent = "Tap again to confirm reset";
+    return;
+  }
+  localStorage.removeItem(CONFIG.storageKey);
+  state = { days: buildDefaultDays(), selectedDate: getInitialDate(), completedFocusBlocks: 0 };
+  filterSubj = null;
+  stopTimer();
+  setTimerMode("focus", 45, "");
+  saveState();
+  closeSheet();
+  renderAll();
+  showToast("Progress reset.", false);
+});
+
+/* Opening Splash Dismissal */
+const splash = document.getElementById("splash");
+function hideSplash(){ splash.classList.add("hide"); }
+splash.addEventListener("click", hideSplash);
+setTimeout(hideSplash, RM ? 100 : 1450);
+
+/* PWA Service Worker Registration */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+renderAll();
+})();
+</script>
+</body>
+</html>
